@@ -7,6 +7,7 @@
 <img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/a819bba2-c388-418b-9c34-5c105d7930c2" />
 <img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/4168e9f2-774b-4e87-aefd-6de8c8264702" />
 <img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/0acb1935-85c8-44cd-9c21-2c5e6eded0bb" />
+
 ## 🌟 核心特色 (`v6.4.0`)
 - **單圈計時賽幽靈車即時秒差條（`v6.4.0` 新增）**：計時賽期間在 HUD 策略抽屜即時顯示領先／落後個人最佳幽靈車的動態秒差（`👻 領先幽靈 -X.XXs` / `👻 落後幽靈 +X.XXs`），並擴充至 **114 項生涯成就**。
 - **車隊 R&D 滿級認證徽章與升級增益預覽（`v6.4.0` 新增）**：生涯車隊總部 4 大研發部門卡片即時預覽下一級數值增益（`+X → +Y`）與滿級金色廠隊徽章（`🏆 Lv.5/5 MAX`），並擴充至 **114 項生涯成就**。
