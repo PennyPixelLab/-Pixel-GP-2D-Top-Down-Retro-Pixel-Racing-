@@ -2,7 +2,7 @@
 
 《**Pixel GP — 像素大獎賽**》是一款零外部依賴、同時支援電腦與手機瀏覽器即開即玩的俯視角（Top-Down）2D 像素風格一級方程式賽車遊戲。
 
-- 🎮 **線上立即試玩 (GitHub Pages)**: [https://pennypixellab.github.io/-Pixel-GP-2D-Top-Down-Retro-Pixel-Racing-](https://www.google.com/search?q=https://pennypixellab.github.io/-Pixel-GP-2D-Top-Down-Retro-Pixel-Racing-)
+- 🎮 **線上立即試玩 (GitHub Pages)**: https://pennypixellab.github.io/-Pixel-GP-2D-Top-Down-Retro-Pixel-Racing-/
 
 <img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/a819bba2-c388-418b-9c34-5c105d7930c2" />
 <img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/4168e9f2-774b-4e87-aefd-6de8c8264702" />
