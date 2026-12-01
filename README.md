@@ -1,16 +1,333 @@
+# Changelog — Pixel GP (像素大獎賽)
+
+<img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/a819bba2-c388-418b-9c34-5c105d7930c2" />
+<img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/4168e9f2-774b-4e87-aefd-6de8c8264702" />
+<img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/0acb1935-85c8-44cd-9c21-2c5e6eded0bb" />
+
+## [v6.4.0] - 2026-12-01 — Ghost Split Delta Pill (Time Trial) & 114 Career Achievements
+
+🎮 立即線上遊玩（Play Online — 支援電腦瀏覽器與手機全螢幕觸控）：
+👉 https://pennypixellab.github.io/-Pixel-GP-2D-Top-Down-Retro-Pixel-Racing-/
+### Added
+- **單圈計時賽幽靈車即時秒差膠囊（Ghost Split Delta Pill，`#hudIntervalPill`）**：於單圈計時賽（Time Trial）期間，將策略抽屜頂部的 `#hudIntervalPill` 同步升級為幽靈車即時差距條；首圈尚未建立基準時顯示 `👻 幽靈車: 首圈建立基準中`，進入衝刺圈後依領先或落後即時切換翠綠 `👻 領先幽靈 -X.XXs (破紀錄節奏)` 與玫紅 `👻 落後幽靈 +X.XXs` 動態樣式。
+- **生涯成就擴充至 114 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#113 lap_pace_master`（⏱️ 單圈配速零誤差，`+$32,000`）與 `#114 sector_sweep_king`（🟣 全場四紫段清盤王，`+$60,000`），嚴格隔離僅於生涯模式解鎖入帳。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `6.4.0`。
+
+## [v6.3.0] - 2026-11-30 — R&D Maxed Tech Badge & Gain Preview + 112 Career Achievements
+
+### Added
+- **車隊研發（R&D）滿級認證徽章與升級增益預覽（R&D Maxed Tech Badge & Gain Preview）**：於生涯車隊總部抽屜內為 4 大研發部門（引擎、空力、傳動、轉向）動態顯示「當前加成 → 下一級加成」預覽（如 `+10 km/h → +15 km/h`），並在升級至 `Lv.5/5` 時切換為金色廠隊認證徽章 `🏆 Lv.5/5 MAX`。
+- **生涯成就擴充至 112 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#111 rnd_department_max`（🔧 單一部門研發滿級，`+$30,000`）與 `#112 full_factory_spec`（🏭 全車廠滿級工廠賽車，`+$80,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `6.3.0`。
+
+## [v6.2.0] - 2026-11-30 — Post-Race Championship Standings Delta & Top 3 Preview + 110 Career Achievements
+
+### Added
+- **賽後完賽積分與車手／車隊排名變化預覽（Post-Race Championship Standings Delta & Top 3 Preview）**：於生涯模式完賽結算面板 `#resCareerSummary` 中即時計算並顯示車手年度積分榜名次變化（如 `P2 ▲+1`），並新增 `#resCareerTop3Preview` 一覽車手積分榜前三名（`🥇/🥈/🥉`）與最新製造商車隊榜名次（`🏗️車隊榜 P#`）。
+- **生涯成就擴充至 110 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#109 championship_leader`（🏆 積分榜領跑者，`+$35,000`）與 `#110 top5_streak_3`（🔥 三連戰前五鐵人，`+$55,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `6.2.0`。
+
+## [v6.1.0] - 2026-11-29 — Q3 High-Grip Track Evolution & Target Pole Time + 108 Career Achievements
+
+### Added
+- **排位賽 Q3 高抓地力橡膠化賽道狀態（Q3 High-Grip Track Evolution & Target Pole Time）**：進入一圈決勝排位賽（`raceState.isQualifyingSession`）時，自動預先載入 `85%` 賽道橡膠化演進度（模擬 Q3 巔峰抓地力狀態），並於 `#hudIntervalPill` 顯示本賽道 Q3 竿位目標圈速（`⚡ Q3 竿位目標: MM:SS.ms`）。
+- **生涯成就擴充至 108 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#107 q3_pole_sitter`（⚡ Q3 竿位飛人，`+$32,000`）與 `#108 pole_to_win_grand_prix`（👑 竿位起跑全勝封王，`+$58,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `6.1.0`。
+
+## [v6.0.0] - 2026-11-29 — Track Lap Record & Compound Persistence + 106 Career Achievements
+
+### Added
+- **賽道歷史最快單圈與輪胎配方持久化紀錄殿堂（Track Lap Record & Compound Persistence）**：刷新個人賽道最快單圈時同步將當下輪胎配方（`compound`：`🔴S/🟡M/⚪H/🟢I/🔵W`）與該場最高極速（`maxKmh`）永久寫入 `careerData.trackRecords`，並直接呈現於單圈名人堂卡片中（含濕地 `🌧️Wet` 調校圖示）。
+- **生涯成就擴充至 106 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#105 track_record_breaker`（🏛️ 賽道紀錄刷新者，`+$32,000`）與 `#106 hall_of_fame_collector`（🗺️ 五大賽道紀錄殿堂，`+$55,000`）。
+
+### Fixed
+- **修正單圈名人堂標題賽道總數顯示**：將 `#hallOfFameTitle` 由舊版寫死的「8 大賽道」動態同步為 `${SEASON_CALENDAR.length}`（全 22 大賽道）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `6.0.0`。
+
+## [v5.9.0] - 2026-11-28 — Dynamic Weather Rain-Window Alert & 104 Career Achievements
+
+### Added
+- **動態天氣轉雨／轉晴倒數無線電預警（Dynamic Weather Rain-Window Alert）**：當動態天氣模式（`weatherState.mode === 'dynamic'`）即將於 `7.5` 秒內從乾地轉為降雨（或由雨轉晴）時，自動觸發車隊氣象無線電警示音與三語 Toast 提示（`📻 車隊氣象預警：約 7 秒後轉雨！建議準備進站換上半雨胎`／`可評估換回乾胎 (Crossover)`）。
+- **乾濕跨界換胎追蹤（`car.weatherCrossoverPit`）**：於 `applyPitTireMount()` 偵測玩家在動態天氣中完成乾胎與雨胎（`soft/medium/hard` ↔ `inter/wet`）跨界換胎。
+- **生涯成就擴充至 104 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#103 weather_prophet`（🌦️ 氣象神算進站王，`+$30,000`）與 `#104 crossover_slick_win`（☀️ 乾濕交替奪冠大師，`+$52,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `5.9.0`。
+
+## [v5.8.0] - 2026-11-28 — Grid Tyre Blanket Pre-Warm & 102 Career Achievements
+
+### Added
+- **起跑格暖胎毯初始工作溫度（Grid Tyre Blanket Pre-Warm，`getTyreBlanketStartTemp`）**：依輪胎配方於起跑格分別套用貼近真實 F1 暖胎毯的初始表面溫度（軟胎 `92°C`、中性胎 `88°C`、硬胎 `83°C`、半雨胎 `76°C`、全雨胎 `72°C`）；進站更換全新備胎時則依配方給予差異化出站初溫（`66°C–78°C`），強化出站首圈暖胎戰術。
+- **生涯成就擴充至 102 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#101 hard_tire_warmup_pro`（⚪ 白胎暖胎大師，`+$28,000`）與 `#102 wet_blanket_survivor`（🔵 雨胎極限控溫王，`+$48,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `5.8.0`。
+
+## [v5.7.0] - 2026-11-27 — Career Stats Overview Strip & 100 Career Achievements Milestone
+
+### Added
+- **生涯統計總覽條（Career Stats Overview Strip，`#careerStatsOverviewStrip`）**：於生涯車隊總部抽屜內新增精簡生涯統計總覽列，即時呈現累計完賽場次、勝率與勝場數、頒獎台率、生涯最高極速紀錄（`careerData.maxSpeedRecordKmh`）與累計生涯獎金（`careerData.totalPrizeEarned`），並嚴格隔離僅於生涯模式更新。
+- **正式達成 100 項生涯成就里程碑（`ACHIEVEMENTS_CONFIG`）**：新增 `#99 speed_trap_325`（🚀 325km/h 極速破風手，`+$30,000`）與第 100 項傳奇成就 `#100 pixel_gp_centurion`（💯 百大成就傳奇車手，`+$100,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `5.7.0`。
+
+## [v5.6.0] - 2026-11-27 — Driving Style Telemetry Summary & 98 Career Achievements
+
+### Added
+- **賽後車手駕駛風格遙測分析（Driving Style Telemetry Summary，`#resDrivingStyleBadge`）**：於完賽結算面板綜合超車次數、輪胎黃金溫度維持率、單圈配速穩定度、重煞鎖死時間與 DRS/ERS 釋放秒數，自動歸納並頒發五大車手風格徽章（`⚔️ 進攻型超車手`、`🛡️ 輪胎管理大師`、`🎯 精準循跡專家`、`⚡ 空力電能操盤手`、`⚖️ 全能均衡車手`），支援繁中／日／英三語即時切換。
+- **生涯成就擴充至 98 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#97 smooth_operator`（🎯 零失誤精準車手，`+$28,000`）與 `#98 apex_attack_specialist`（⚔️ 進攻與溫控雙料王，`+$48,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `5.6.0`。
+
+## [v5.5.0] - 2026-11-26 — Live Purple/Green Sector Split Flash & 96 Career Achievements
+
+### Added
+- **單圈紫／綠扇區即時提示彈窗（Live Purple / Green Sector Split Flash）**：當車手通過 `S1` 或 `S2` 計時線並刷新全場最快（🟣 Purple）或個人最佳（🟢 Green）扇區時間時，即時計算與先前基準的時間差（`deltaMs`）並閃現非阻斷式多語提示（例如 `🟣 S1 全場紫段 17.82s (-0.24s)`、`🟢 S2 個人綠段 22.10s (-0.15s)`）。
+- **三段全綠單圈追蹤（`car.tripleGreenLaps`）**：自動統計單場比賽中 `S1 / S2 / S3` 皆為綠段或紫段的穩定衝刺圈數。
+- **生涯成就擴充至 96 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#95 purple_sector_flash`（🟣 全場紫段刷圈王，`+$28,000`）與 `#96 triple_green_consistency`（🟢 三段全綠穩定王，`+$48,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `5.5.0`。
+
+## [v5.4.0] - 2026-11-26 — AI & Player Stint Compound Matrix + 94 Career Achievements
+
+### Added
+- **賽後全場 8 車輪胎配方與進站次數總覽（AI & Player Stint Compound Matrix）**：於賽後 8 車完賽排行榜每一列新增緊湊型策略徽章（例如 `🔴S·1P`、`⚪H·0P`、`🟢I·2P`），直覺對比玩家與 7 位 AI 對手採用的最終輪胎配方與進站次數。
+- **生涯成就擴充至 94 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#93 strategist_beat_zero_stop`（🧠 進站策略反殺，`+$28,000`）與 `#94 all_compound_veteran`（🛞 輪胎策略全才，`+$46,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `5.4.0`。
+
+## [v5.3.0] - 2026-11-25 — Lights-Out Reaction Time Telemetry & 92 Career Achievements
+
+### Added
+- **正賽紅燈熄滅反應時間精確測時（Lights-Out Reaction Time Telemetry）**：於 3 盞紅燈熄滅瞬間記錄 `raceState.lightsOutTimestamp`，捕捉玩家第一次操作輸入（方向鍵／油門／滑動轉向）換算反應秒數 `car.reactionTimeSec`；若於 `≤ 0.25s` 內完成閃電反應，立即疊加 `1.08x` 起步加速加成並於起跑燈條顯示 `⚡0.XXs!`，同時寫入賽後 `#resSetupUsedBadge`（`⚡起跑 0.XXs`）。
+- **生涯成就擴充至 92 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#91 lights_out_reflex`（⚡ 燈滅閃電反應，`+$26,000`）與 `#92 launch_and_lead`（🚀 完美彈射衝線王，`+$48,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `5.3.0`。
+
+## [v5.2.0] - 2026-11-25 — Gravel Trap Runoff Physics & Dust Particles + 90 Career Achievements
+
+### Added
+- **賽道邊緣砂石緩衝區（Gravel Trap）減速與塵土粒子回饋**：在非街道賽道的草地緩衝帶與實體護欄之間細分深層砂石緩衝區（`minDist > halfRoad + curbWidth * 0.65 + 24`）；高速衝入砂石區將觸發顯著陷車阻尼（`maxAllowedSpeed = spec.maxSpeed * 0.38`、`rollingDrag = 4.6`）、琥珀金砂塵飛揚粒子（`#d97706` / `#fde68a`）與深棕車轍胎痕（`rgba(146, 64, 14, 0.65)`），同時精確累計 `car.gravelTimeSec`。
+- **生涯成就擴充至 90 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#89 gravel_escape_artist`（🏜️ 砂石區脫困救車，`+$25,000`）與 `#90 tarmac_perfectionist`（🛣️ 零砂石純柏油神技，`+$48,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `5.2.0`。
+
+## [v5.1.0] - 2026-11-24 — Live Interval Gap Pill & 88 Career Achievements
+
+### Added
+- **即時前車／後車秒差條（Live Interval Gap Pill，`#hudIntervalPill`）**：於 `#hudStrategyDrawer` 頂部即時顯示與前車／後車的動態秒差（例如 `⏱️ 前+1.2s · 後-0.8s`，領跑時顯示 `👑領跑`），支援繁中／日文／英文即時切換且維持手機版常駐 HUD 零溢出。
+- **追擊與防守時間累計（`car.closeChaseSec` / `car.defensiveHoldSec`）**：正賽期間精確記錄緊咬前車（`≤ 0.8s`）與頂住後車壓迫（`≤ 0.8s`）的累計秒數。
+- **生涯成就擴充至 88 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#87 interval_stalker`（🎯 緊咬秒差獵手，`+$26,000`）與 `#88 defensive_wall`（🧱 鐵壁防守大師，`+$44,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `5.1.0`。
+
+## [v5.0.0] - 2026-11-24 — Post-Race Lap-by-Lap Position Chart & 86 Career Achievements
+
+### Added
+- **賽後單圈名次走勢圖（Lap-by-Lap Position Chart，`#resLapChartCanvas`）**：於完賽結算遙測區塊 `#resStintTelemetryBox` 新增輕量化 Canvas 折線圖，繪製從起跑格（`G`）至各圈完賽（`L1..Ln`）的 `P1–P8` 名次軌跡，並以琥珀金圓點與星號標記進站圈（`L#*`），直覺呈現 Undercut / Overcut 策略交叉點。
+- **生涯成就擴充至 86 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#85 comeback_climber`（📈 排位逆襲爬坡王，`+$28,000`）與 `#86 lap_chart_dominator`（👑 全場名次曲線稱霸，`+$50,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `5.0.0`。
+
+## [v4.9.0] - 2026-11-23 — Dirty Air Cornering Turbulence & Clean Air Strategy + 84 Career Achievements
+
+### Added
+- **多車近距空力亂流（Dirty Air Turbulence）**：於非 DRS 區高速過彎且緊跟前車（`gapSec <= 0.65s && |steerInput| > 0.25 && absSpeed > 310`）時觸發空力亂流（`dirtyAirGripMult = 0.945`，`-5.5%` 彎中下壓力衰減），鼓勵車手錯位走線尋找乾淨氣流（Clean Air）提早開油出彎。
+- **HUD 氣流狀態即時切換與賽後亂流秒數**：原有 HUD 狀態膠囊 `gripBadge` 在彎中亂流期間切換顯示橙色 `💨 彎中亂流 (-5.5% GRIP)`（直道仍保留青色 `🌪️ TOW 真空尾流牽引`），賽後 `#resSetupUsedBadge` 標註整場累計亂流秒數（`💨亂流 X.Xs`）。
+- **生涯成就擴充至 84 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#83 clean_air_hunter`（💨 乾淨氣流獵手，`+$26,000`）與 `#84 aero_master_podium`（🦅 空力大師頒獎台，`+$42,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `4.9.0`。
+
+## [v4.8.0] - 2026-11-23 — Cornering Lateral G-Force & Brake Lockup Smoke + VSC Crash Fix + 82 Career Achievements
+
+### Added
+- **過彎側向 G 力即時遙測（Lateral G-Force Telemetry）**：於高速過彎即時計算橫向離心加速度（`car.curLatG`，最高 `5.6G`），同步顯示於策略抽屜膠囊（`🧭X.XG`），並於賽後 `#resSetupUsedBadge` 標註單場峰值側向 G 力（`🧭MAX X.XG`）。
+- **重煞前輪鎖死偵測與像素白煙粒子（Brake Lockup Smoke）**：高速重煞並伴隨大幅度轉向（`absSpeed > 440 && Math.abs(steerInput) > 0.45`）時，從鎖死側前輪生成像素白煙粒子並微幅延長煞車距離，鼓勵車手採用「直線重煞 → 循跡入彎（Trail-Braking）」技巧。
+- **生涯成就擴充至 82 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#81 trail_braking_artist`（🎯 零鎖死循跡煞車，`+$26,000`）與 `#82 high_g_cornering_pro`（🧭 極限 G 力彎道大師，`+$42,000`）。
+
+### Fixed
+- **修復 VSC 虛擬安全車啟動瞬間 ReferenceError 卡死 Bug**：將 `updateVscBannerUI()` 與 `updatePhysics()` 內誤引用的 `CARS_CONFIG` 修正為 `getPlayerSpec()`，並修正數處 `showToast` 副標題字串。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `4.8.0`。
+
+## [v4.7.0] - 2026-11-22 — Fuel Load Burn & Lightweight Pace Gain + 80 Career Achievements
+
+### Added
+- **多圈燃料負載與極速動態演進（Fuel Load Burn & Lightweight Pace Gain）**：正賽起跑搭載 `100%` 燃油（排位賽／計時賽為 `12%` 輕油衝刺模式），隨圈數推進消耗至最低 `8%`（絕不拋錨斷油）；車重減輕同步帶來最高 `+3.6%` 加速反應加成（`fuelMassAccelBonus`）與 `+2.8%` 彎中抓地加成（`fuelMassGripBonus`）。
+- **HUD 策略抽屜油量膠囊與賽後餘油顯示**：於 `#hudStrategyDrawer` 新增 `#hudFuelLoadBadge`（`⛽ FUEL XX% · +X.X% PACE`），賽後 `#resSetupUsedBadge` 同步標註完賽餘油比例（`⛽XX%`）。
+- **生涯成就擴充至 80 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#79 low_fuel_flyer`（⛽ 輕油末段刷紫圈，`+$25,000`）與 `#80 grand_slam_master`（👑 八十大滿貫車手，`+$55,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `4.7.0`。
+
+## [v4.6.0] - 2026-11-22 — Optimal Tire Thermal Window Telemetry & 78 Career Achievements
+
+### Added
+- **黃金胎溫維持率遙測（Optimal Tire Thermal Window %）**：於正式比賽期間逐幀累計輪胎處於最佳工作溫度窗（`75°C–108°C`）的有效秒數（`car.optTempSec` / `car.racingActiveSec`），於賽後 `#resSetupUsedBadge` 顯示全場最佳胎溫維持佔比（`🌡️OPT XX%`）。
+- **生涯成就擴充至 78 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#77 tire_temp_whisperer`（🌡️ 黃金胎溫控溫師，`+$24,000`）與 `#78 thermal_master_podium`（🔥 極限溫控頒獎台，`+$40,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `4.6.0`。
+
+## [v4.5.0] - 2026-11-21 — VSC Delta Compliance & Speeding Penalty + Post-Race VSC Strategy Telemetry + 76 Career Achievements
+
+### Added
+- **VSC 虛擬安全車實時 Delta 合規率與超速罰時（VSC Delta Compliance & Penalty）**：VSC 啟動期間頂部警示條 `#vscTimerText` 即時顯示 `🟢限速合規 / 🔴請減速!` 狀態；逐幀累計 `car.vscTotalSec` 與 `car.vscCompliantSec`，若持續超速（`> 0.76 * maxSpeed`）達 `1.5s` 寬限期，自動觸發 `+5.0s` VSC Delta 罰時（`car.vscDeltaPenaltyCount`）與 `293.66 Hz` 警示音。
+- **賽後 VSC 戰略表現標註**：於 `#resSetupUsedBadge` 顯示該場 VSC 合規率（`🟡VSC XX%`）與是否把握 VSC 窗口省時進站（`VSC省時進站`）。
+- **生涯成就擴充至 76 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#75 vsc_delta_master`（🟡 VSC 精準控速大師，`+$26,000`）與 `#76 safety_car_opportunist`（⚡ VSC 趁機進站奪冠，`+$50,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `4.5.0`。
+
+## [v4.4.0] - 2026-11-21 — Pit Loss Time Telemetry & Double-Stack Pit Box Yield + 74 Career Achievements
+
+### Added
+- **完整進站總耗時追蹤（Pit Loss Time Telemetry）**：從進入 Pit Entry 至 Pit Exit 匯入主直線全程累計 `car.curPitTransitSec`，寫入 `car.lastPitLossSec`、`car.bestPitLossSec` 與單圈遙測 `lapPitLossSec`，於賽後 `#resStintTelemetryList` 顯示 `🔧PIT X.XXs (Loss XX.Xs) P進→P出`。
+- **雙車排隊與維修格佔用禮讓（Double-Stack / Pit Box Traffic Yield）**：進站抵達維修格時自動偵測鄰近 AI 車輛是否佔用維修格（`< 38px`）；若繁忙則自動追加 `+0.45s` 排隊禮讓等待並跳出車隊無線電提示（`📻 維修格佔用！雙車排隊禮讓 +0.45s`）。
+- **生涯成就擴充至 74 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#73 pit_loss_minimizer`（⏱️ 進站損耗極小化，`+$28,000`）與 `#74 double_stack_survivor`（📻 雙車排隊逆轉王，`+$42,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `4.4.0`。
+
+## [v4.3.0] - 2026-11-20 — Pit Unsafe Release Check & Pit Exit Auto-Release + 72 Career Achievements
+
+### Added
+- **維修區安全釋放偵測（Pit Unsafe Release Check）**：完成維修區作業匯入主直線（Pit Exit merge）時即時掃描主直線鄰近 AI 來車距離；若間隙 `< 140px`，立即觸發危險釋放警示 Toast（`⚠️ 維修區危險釋放！+5.0s 罰時`）與 `277.18 Hz` 警示音並累計 `+5.0s` 罰時；安全間隙匯入則顯示翠綠確認提示。
+- **生涯成就擴充至 72 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#71 safe_pit_release_pro`（🛡️ 零危險釋放車手，`+$25,000`）與 `#72 flawless_pit_operations`（👑 完美維修站營運，`+$45,000`）。
+
+### Fixed
+- **修正進站限速器出站自動解除位置**：將 `car.pitLimiterOn` 自動關閉邏輯精確綁定至 Pit Exit 匯入主直線完成瞬間，確保進站全段維持限速保護、出站即刻恢復全速。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `4.3.0`。
+
+## [v4.2.0] - 2026-11-20 — Pit Limiter Toggle (153 km/h) & Season Archive Pit Records + 70 Career Achievements
+
+### Added
+- **進站前手動一鍵限速器開關（Pit Limiter Toggle，`#hudPitLimiterBtn` / `Key: L`）**：於 HUD 策略抽屜 `#hudStrategyDrawer` 新增限速開關按鈕與 `L` 鍵快捷鍵；開啟後即時將最高車速平順限制於 `153 km/h`（`forwardVel <= 325`），確保安全通過 `160 km/h` 維修區入口限速門檻，並於完成出站匯入主直線時自動解除恢復全速。
+- **歷屆賽季換胎紀錄歸檔（Season Archive Pit Records）**：生涯模式自動追蹤單季最佳換胎秒數（`careerData.seasonBestPitSec`），於賽季結算寫入 `careerData.seasonHistory` 並在 `#careerSeasonHistoryStrip` 呈現 `🔧X.XXs` 歷史紀錄。
+- **生涯成就擴充至 70 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#69 pit_limiter_tactician`（🎛️ 限速器精準控速，`+$24,000`）與 `#70 season_pit_master`（🏅 賽季換胎紀錄保持者，`+$48,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `4.2.0`。
+
+## [v4.1.0] - 2026-11-19 — Pit Lane Speeding Penalty & DHL Fastest Pit Stop Award + 68 Career Achievements
+
+### Added
+- **維修區限速偵測與超速罰時系統（Pit Lane Speeding Penalty & Limiter Check）**：進入維修區入口（`inPitEntrySplineWindow`）時即時偵測進站車速（`entryKmh = Math.round(Math.hypot(vx, vy) * 0.45)`），超過 `160 km/h` 限速門檻自動判定超速違規並累計 `+5.0s` 罰時（`car.pitPenaltySec`）與雙重警示音，完賽總時間直接計入罰時（`+X.Xs`）。
+- **全場最快換胎紀錄獎（DHL Fastest Pit Stop Award）**：賽後結算比對玩家單場最佳換胎秒數（`car.bestPitDurationSec`）與 AI 車隊換胎基準（`car.aiFastestPitSec`），於 `#resSetupUsedBadge` 標註 `🏆最快換胎` 徽章或雙方秒數對比。
+- **生涯成就擴充至 68 項（`ACHIEVEMENTS_CONFIG`）**：新增 `#67 pit_limiter_pro`（🚦 維修區限速零違規，`+$22,000`）與 `#68 fastest_pit_crew_award`（⚡ 年度閃電換胎獎，`+$40,000`）。
+
+### Changed
+- 更新頁面 `<title>` 與快取版本檢核碼（`pixel_gp_ver`）為 `4.1.0`。
+
+## [v4.0.0] - 2026-11-19 — Pit Stop Air-Wrench Audio & Dynamic Pit Crew Service Timer + 66 Career Achievements
+
+### Added
+- **進站氣動風槍音效（`playPitWheelGunBurst`）**：進站停靠換胎前 85% 時段內依序觸發 4 次遞增音高氣動扳手聲響（`sawtooth` + `bandpass` 濾波）。
+- **動態進站換胎計時器**：正常換胎 `1.88s–2.22s`，前翼受損（`<85%`）自動疊加 `+0.65s` 換翼維修時間（`2.53s–2.87s`），並於賽後遙測列顯示 `🔧PIT X.XXs P進→P出`。
+- **生涯成就擴充至 66 項**：新增 `#65 sub_2s_pit_crew`（`+$35,000`）與 `#66 two_stop_comeback`（`+$45,000`）。
+
+## [v3.9.1] - 2026-11-18 — Visual Polish: Remove Side Slipstream Lines on Cars
+
+### Changed
+- **Removed Side Slipstream Wake Lines from `drawPixelCar()`**:
+  - Removed the cyan/white horizontal lines rendered along the left and right sides of the car when drafting (`slipstreamActive`) per user feedback, keeping the car silhouette crisp and clean while preserving all slipstream tow physics (`+4%` draft boost), HUD indicator (`🌪️ TOW`), and achievement tracking intact.
+  - Updated `<title>` and automatic Cookie/LocalStorage cache-guard (`pixel_gp_ver`) to `3.9.1`.
+
+## [v3.9.0] - 2026-11-18 — Roadside DRS Activation Lines & Boards + Dual-Element Active DRS Rear-Wing Flap Visual + Per-Lap DRS/ERS Telemetry + 64 Career Achievements
+
+### Added
+- **FIA DRS Activation Lines & Roadside `🟢 DRS ZONE` Boards (`drawCornerMarkersAndFinishGantry`)**.
+- **Dual-Element Active DRS Rear-Wing Slot-Gap Visual (`drawPixelCar`)**.
+- **Per-Lap DRS & ERS Deployment Duration Telemetry (`#resStintTelemetryList`, `car.drsTimeSec`, `car.ersDeployTimeSec`)**.
+- **Expanded Driver Trophy Room to 64 Career Achievements (`ACHIEVEMENTS_CONFIG`)**.
+
+## [v3.8.0] - 2026-11-18 — Animated Waving Checkered Flags & P1 Confetti + Post-Race Lap Pace Consistency Score (σ) + 62 Career Achievements
+
+### Added
+- **Animated Waving Checkered Flags on Finish Gantry & P1 Victory Confetti Burst (`drawCornerMarkersAndFinishGantry`, `updatePhysics`)**.
+- **Post-Race Lap Pace Consistency Score & Standard Deviation (`#resSetupUsedBadge`, `car.lapConsistencyPct`, `car.lapStdDevSec`)**.
+- **Expanded Driver Trophy Room to 62 Career Achievements (`ACHIEVEMENTS_CONFIG`)**.
+
+## [v3.7.0] - 2026-11-17 — Wheel-to-Wheel Side-by-Side Proximity Radar + Net Grid Position Delta & Per-Lap Overtakes Telemetry + 60 Career Achievements Milestone
+
+### Added
+- **Wheel-to-Wheel Side-by-Side Proximity Radar (`#rearAttackRadarBanner`, `car.sideBySideTimeSec`)**.
+- **Grid-to-Finish Net Position Delta & Per-Lap Overtake Telemetry (`#resClassificationList`, `#resStintTelemetryList`, `car.overtakesCount`)**.
+- **Expanded Driver Trophy Room to 60 Career Achievements Milestone (`ACHIEVEMENTS_CONFIG`)**.
+
+## [v3.6.0] - 2026-11-17 — Glowing Carbon-Ceramic Brake Discs + 8-Car Purple Sector Holders (S1/S2/S3) Breakdown + 58 Career Achievements
+
+### Added
+- **Glowing Carbon-Ceramic Brake Discs Visual (`drawPixelCar`, `car.brakeGlowIntensity`, `ai.brakeGlowIntensity`)**.
+- **8-Car Purple Sector Holders Breakdown (`#resOptimalSectorsText`, `car.sweptAllPurpleSectors`)**.
+- **Expanded Driver Trophy Room to 58 Career Achievements (`ACHIEVEMENTS_CONFIG`)**.
+
+## [v3.5.0] - 2026-11-16 — Speed-Proportional Kerb Rumble & Titanium Sparks + Per-Sector (S1/S2/S3) Apex Min-Speed Telemetry + 56 Career Achievements
+
+### Added
+- **Speed-Proportional Kerb Rumble Audio Modulation & Titanium Skid-Block Sparks (`updateAudio`, `drawPixelCar`, `car.curbTimeSec`)**.
+- **Per-Sector (S1 / S2 / S3) Apex Minimum Speed Telemetry & Curve Markers (`#resTelemetryCanvas`, `#resTeleMinApexBadge`)**.
+- **Expanded Driver Trophy Room to 56 Career Achievements (`ACHIEVEMENTS_CONFIG`)**.
+
+## [v3.4.0] - 2026-11-16 — Slipstream Aero Wake Streamers + Post-Race Pit Undercut/Overcut Position Delta Telemetry + 54 Career Achievements
+
+### Added
+- **Post-Race Pit Position Delta & Track Rubber Evolution Telemetry (`#resStintTelemetryList`, `raceState.lapTelemetryHistory`)**.
+- **Expanded Driver Trophy Room to 54 Career Achievements (`ACHIEVEMENTS_CONFIG`)**.
+
+## [v3.3.0] - 2026-11-15 — Live Pit Exit Position Predictor (Undercut/Overcut Window) + AI Pit Strategy Differentiation + 52 Career Achievements
+
+### Added
+- **Live Predicted Pit Exit Position & Undercut / Clean-Air Window Indicator (`computePredictedPitRejoin`, `#hudPitRejoinPredictBadge`)**.
+- **AI Archetype Pit Window Differentiation & Opportunistic VSC Pit Stops (`updateAiPhysics`)**.
+- **Expanded Driver Trophy Room to 52 Career Achievements (`ACHIEVEMENTS_CONFIG`)**.
+
+## [v3.2.2] - 2026-11-15 — Authentic 1:1 Circuit Gilles-Villeneuve (Montreal / Canada) Geometry Remodel
+
+### Changed
+- **1:1 Faithful Remodel of `montreal` (Circuit Gilles-Villeneuve — Canadian GP)**.
+
+## [v3.2.1] - 2026-11-15 — Hotfix: Fix Race Initialization Freeze (`selectedAiDiff` ReferenceError)
+
+### Fixed
+- **Fixed `ReferenceError: selectedAiDifficulty is not defined` in `updateCollapsibleDrawerLabels()`**.
+
+## [v3.2.0] - 2026-11-15 — Dynamic Track Rubbering-In & Offline Marbles Physics + FIA 150m/100m/50m Brake Marker Boards + 50 Career Achievements
+
+### Added
+- **Dynamic Track Surface Rubbering-In & Offline Marbles Physics (`weatherState.trackRubberPct`)**.
+- **FIA 150m / 100m / 50m Roadside Braking Distance Marker Boards (`drawCornerMarkersAndFinishGantry`)**.
 - # 🏎️ Pixel GP — 2D Top-Down Retro Pixel Racing (v3.1.0)
 
 **Pixel GP** 是一款基於 HTML5 Canvas 與 Web Audio API 打造的**俯視角（Sky-View Top-Down）2D 復古像素賽車遊戲**，支援 PC 瀏覽器鍵盤操作與手機觸控直覺遊玩。遊戲採用單一 HTML 檔案、零外部素材依賴架構（所有像素賽車、賽道材質、路緣石、粒子特效與引擎音效皆由程式碼即時程序化生成），完整收錄 13 大傳奇 F1 經典大獎賽賽道（含巴林沙漠夜賽、吉達紅海街道賽、澳洲墨爾本、奧地利紅牛環、巴庫、蒙札與新加坡夜賽），並全面支援繁體中文／日本語／English 三語系切換與職業生涯模式（Career Mode）。
 
-🎮 立即線上遊玩（Play Online — 支援電腦瀏覽器與手機全螢幕觸控）：
-👉 https://pennypixellab.github.io/-Pixel-GP-2D-Top-Down-Retro-Pixel-Racing-/
 
 ## ✨ 遊戲核心特色 (Core Features · v1.3.0)
 
 ### 1. 職業生涯模式（Career Mode · 車隊合約與賽事經濟體系）
-<img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/a819bba2-c388-418b-9c34-5c105d7930c2" />
-<img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/4168e9f2-774b-4e87-aefd-6de8c8264702" />
-<img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/0acb1935-85c8-44cd-9c21-2c5e6eded0bb" />
+
 * **三階實力車隊自由簽約（3-Tier Team Contracts）**：
   * **🔴 Tier 1 頂級廠隊 · Scuderia Rosso**：簽約門檻 `$80,000`。擁有最高極速（~335 km/h）與貼地抓地力，賽季合約目標要求完賽登上頒獎台（P1~P3），達成獎勵 **`+$25,000`**。
   * **🟠 Tier 2 中游勁旅 · Papaya Apex**：簽約門檻 `$20,000`。攻守兼備、彎道操控流暢穩定，賽季合約目標要求完賽前 5 名（P1~P5），達成獎勵 **`+$15,000`**。
