@@ -28,7 +28,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Pixel GP - 2D 俯視角像素賽車 (v6.4.0)</title>
+  <title>Pixel GP - 2D 俯視角像素賽車 (v9.4.0)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@600;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
@@ -244,6 +244,10 @@
             <div id="hudPitRejoinPredictBadge" class="px-1 py-0.5 rounded bg-slate-950/90 border border-sky-500/50 text-[8px] font-extrabold text-sky-200 mono text-center whitespace-nowrap truncate">
               📍預計出站: P8 (淨空)
             </div>
+            <!-- v8.8.0 Live Pit Window Strategy Callout -->
+            <div id="hudPitWindowCallout" class="px-1 py-0.5 rounded bg-slate-950/90 border border-emerald-500/40 text-[8px] font-extrabold text-emerald-300 mono text-center whitespace-nowrap truncate">
+              🟢 STAY OUT
+            </div>
             <!-- v2.9.0 In-Race Pit Tire Compound Quick Pre-Selector (Zero Overflow 4-Col Grid) -->
             <button id="hudPitLimiterBtn" type="button" class="w-full py-0.5 px-1 rounded bg-slate-900/90 hover:bg-slate-800 text-[8px] font-extrabold mono text-slate-300 border border-slate-700 transition text-center whitespace-nowrap truncate" title="手動進站限速器 (Key: L)">
               🚦 進站限速器: OFF (L)
@@ -291,6 +295,8 @@
       <div id="rearAttackRadarBanner" class="hidden pointer-events-none px-2.5 py-0.5 rounded-lg bg-slate-950/90 text-rose-200 border border-rose-500/80 shadow-lg flex items-center gap-1.5 mono font-extrabold text-[9px] sm:text-[11px] whitespace-nowrap">
         <span id="rearAttackRadarText">🪞 後車逼近: Silver Arrow (0.2s · ◀左)</span>
       </div>
+      <!-- v9.4.0 First-Lap Non-Blocking Quick Control Hint -->
+      <div id="hudFirstLapTip" class="hidden pointer-events-none px-2.5 py-0.5 rounded-lg bg-slate-950/85 text-cyan-200 border border-cyan-500/60 shadow mono font-bold text-[9px] sm:text-[10px] whitespace-nowrap max-w-[92vw] truncate"></div>
       <!-- v1.4.0 F1 Team Radio Engineer Strategy Callout Banner -->
       <div id="teamRadioBanner" class="hidden pointer-events-none max-w-[92vw] sm:max-w-lg px-3 py-1.5 rounded-xl bg-slate-950/92 text-cyan-200 border-2 border-cyan-400/80 shadow-[0_0_18px_rgba(34,211,238,0.45)] backdrop-blur-md flex items-center gap-2 mono text-[10px] sm:text-xs">
         <span id="teamRadioTag" class="px-1.5 py-0.5 rounded bg-cyan-500 text-slate-950 font-black whitespace-nowrap animate-pulse">📻 RADIO</span>
@@ -356,6 +362,9 @@
             <div id="pauseLapText" class="font-extrabold text-white text-sm">1/3</div>
           </div>
         </div>
+
+        <!-- v8.7.0 Pause Live Telemetry & Controls Quick-Ref -->
+        <div id="pauseTelemetryStrip" class="w-full mb-2.5 px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-cyan-500/40 text-[10px] text-cyan-200 mono font-bold text-left space-y-0.5"></div>
 
         <!-- Unified Settings Panel inside Pause Modal -->
         <div class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-left space-y-2.5 mb-3 text-xs mono">
@@ -736,6 +745,8 @@
               </button>
               <span id="tireCompoundDesc" class="hidden sm:inline text-[10px] text-slate-400 mono">抓地與耐磨完美均衡，適合 3~5 圈賽事（主直線右側設可進站換胎區 PIT）</span>
             </div>
+            <!-- v8.6.0 Menu Weather & Compound Recommendation Strip -->
+            <div id="menuWeatherGuide" class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-cyan-500/35 text-[10px] text-cyan-200 mono font-bold"></div>
 
             <!-- v1.5.0 Parc Fermé Car Aero & Gear Ratio Setup (High Downforce / Balanced / Low Drag) -->
             <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-700/60">
@@ -754,6 +765,8 @@
               </button>
               <span id="carSetupDesc" class="hidden sm:inline text-[10px] text-slate-400 mono">尾翼下壓力與齒比完美均衡（★ 請依上方氣象雷達與賽道特性選擇輪胎與車輛調校）</span>
             </div>
+            <!-- v9.1.0 Setup Spec Preview Pill -->
+            <div id="menuSetupPreviewPill" class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-amber-500/35 text-[10px] text-amber-200 mono font-bold"></div>
 
             <!-- v2.8.0 Final Drive Gear Ratio & Brake Bias Fine-Tuning -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-700/60">
@@ -807,6 +820,11 @@
               </button>
             </div>
           </div>
+
+          <!-- v8.0.0 Career Quick Status Strip (Always visible in Career mode even when drawer is collapsed) -->
+          <div id="careerQuickStatusStrip" class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] mono px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-amber-500/40 text-amber-200 font-bold"></div>
+          <!-- v9.0.0 Driver Career Rank & Trophy Tier Pill -->
+          <div id="careerDriverRankPill" class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] mono px-2.5 py-1 rounded-lg bg-slate-900/90 border border-indigo-500/40 text-indigo-200 font-bold"></div>
 
           <!-- Collapsible Career Management Drawer (Team Contracts, R&D Upgrades, Standings & Grand Slam) -->
           <div id="careerHubDrawer" class="hidden flex flex-col gap-2.5">
@@ -1085,6 +1103,16 @@
                 <span class="text-xs font-extrabold text-amber-300 mono" id="careerLockedHintText">生涯模式依賽曆順序推進，不可自由切換賽道（完賽自動保存至下一站）</span>
               </div>
             </div>
+            <!-- v9.2.0 Season Calendar Progress Bar -->
+            <div id="careerRoundProgressWrap" class="mt-2 mb-1.5 flex flex-col gap-1">
+              <div class="flex items-center justify-between text-[10px] mono font-bold text-emerald-300">
+                <span id="careerRoundProgressText">🏁 賽季進度: 5% · 距離收官還剩 21 站</span>
+                <span id="careerRoundProgressPct" class="text-amber-300">1 / 22</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden border border-slate-700/80">
+                <div id="careerRoundProgressFill" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-300" style="width: 5%"></div>
+              </div>
+            </div>
             <!-- 7-Round Calendar Progress Strip -->
             <div id="careerCalendarStrip" class="horiz-carousel gap-1.5 py-2"></div>
             <!-- Current Locked Circuit Spotlight Card -->
@@ -1130,6 +1158,9 @@
               </button>
               <button id="trackCatBtn-technical" type="button" data-track-cat="technical" class="track-cat-btn px-2.5 py-0.5 rounded-lg text-[11px] font-bold mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition whitespace-nowrap">
                 🦅 技術與多彎 (12)
+              </button>
+              <button id="btnRandomTrack" type="button" class="ml-auto px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold mono bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/70 transition whitespace-nowrap">
+                🎲 隨機選道
               </button>
             </div>
             <div id="trackCarousel" class="horiz-carousel gap-2.5 pb-2">
@@ -1499,6 +1530,9 @@
               <button id="btnCarScrollRight" type="button" class="px-2.5 py-0.5 rounded-lg bg-slate-800 hover:bg-sky-900 active:scale-95 text-sky-300 border border-slate-600 text-xs font-extrabold mono transition">
                 右滑 ▶
               </button>
+              <button id="btnRandomCar" type="button" class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 active:scale-95 text-amber-200 border border-amber-400/70 text-xs font-extrabold mono transition whitespace-nowrap">
+                🎲 隨機選車
+              </button>
             </div>
           </div>
           <div id="careerCarNotice" class="hidden mb-2 p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/50 text-xs text-amber-200 mono flex items-center justify-between">
@@ -1705,13 +1739,15 @@
                 <span data-i18n="liveryChampWhite">🤍 冠軍純白紅</span>
               </button>
             </div>
+            <!-- v9.3.0 Livery Preset Quick-Tag -->
+            <div id="menuLiveryStatusPill" class="mt-1.5 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-pink-500/35 text-[10px] text-pink-200 mono font-bold flex flex-wrap items-center justify-between gap-2"></div>
           </div>
         </div>
 
         <!-- Step 4.5 (v1.8.0): Collapsible Circuit Hall of Fame & Personal Best Lap Records -->
         <div class="mt-2 bg-slate-800/60 border border-cyan-500/40 rounded-xl p-2.5">
           <button id="btnToggleHofDrawer" type="button" class="w-full flex flex-wrap items-center justify-between gap-2 text-left">
-            <span class="text-xs font-extrabold text-cyan-300 uppercase tracking-wider mono" id="hallOfFameTitle">🏛️ 8-CIRCUIT HALL OF FAME (賽道單圈名人堂紀錄榜)</span>
+            <span class="text-xs font-extrabold text-cyan-300 uppercase tracking-wider mono" id="hallOfFameTitle">🏛️ 22-CIRCUIT HALL OF FAME (賽道單圈名人堂紀錄榜)</span>
             <div class="flex items-center gap-1.5">
               <span id="hallOfFameCountBadge" class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 mono">
                 已締造紀錄: 0 / 22 站
@@ -1720,6 +1756,15 @@
             </div>
           </button>
           <div id="hofDrawerContent" class="hidden pt-2.5 mt-2 border-t border-slate-700/70">
+            <div id="hallOfFameProgressWrap" class="mb-2 px-2 py-1.5 rounded-lg bg-slate-950/90 border border-cyan-500/30 text-[10px] mono">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span id="hofProgText" class="text-cyan-300 font-extrabold">🗺️ 全賽道征服進度: 0 / 22 (0%)</span>
+                <span id="hofLastRecBadge" class="text-slate-400 truncate">尚無最新破紀錄賽道</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                <div id="hofProgBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
             <div id="hallOfFameCarousel" class="horiz-carousel gap-2 pb-1 text-[11px] mono">
             </div>
           </div>
@@ -1731,12 +1776,17 @@
             <span class="text-xs font-extrabold text-amber-300 uppercase tracking-wider mono" data-i18n="trophyRoomTitle">🏅 TROPHY ROOM & DRIVER ACHIEVEMENTS (榮譽獎盃陳列室)</span>
             <div class="flex items-center gap-1.5">
               <span id="trophyProgressBadge" class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/50 mono">
-                已解鎖: 0 / 114 (完成獎勵匯入生涯資金)
+                已解鎖: 0 / 174 (完成獎勵匯入生涯資金)
               </span>
               <span id="trophyDrawerArrow" class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 border border-amber-500/40 text-[10px] font-bold mono whitespace-nowrap">▾</span>
             </div>
           </button>
           <div id="trophyDrawerContent" class="hidden pt-2.5 mt-2 border-t border-slate-800">
+            <div id="trophyFilterRow" class="flex flex-wrap items-center gap-1.5 mb-2 text-[10px] mono">
+              <button type="button" data-trophy-filter="all" class="trophy-filter-btn px-2 py-0.5 rounded font-extrabold bg-indigo-500 text-white border border-indigo-400">全部</button>
+              <button type="button" data-trophy-filter="unlocked" class="trophy-filter-btn px-2 py-0.5 rounded font-bold bg-slate-800 text-slate-300 border border-slate-700">已解鎖</button>
+              <button type="button" data-trophy-filter="locked" class="trophy-filter-btn px-2 py-0.5 rounded font-bold bg-slate-800 text-slate-300 border border-slate-700">未解鎖</button>
+            </div>
             <div id="trophyRoomGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px] mono">
             </div>
           </div>
@@ -1770,6 +1820,8 @@
         <div id="qualiPoleBonusBanner" class="hidden mt-2.5 p-2 rounded-xl bg-amber-500/20 border border-amber-400 text-xs font-bold text-amber-200 mono">
           🏆 恭喜奪得 P1 桿位 (Pole Position)！獲發桿位獎金 <strong class="text-emerald-300">+$10,000</strong>！
         </div>
+        <!-- v8.4.0 Qualifying Grid Strategy Hint -->
+        <div id="qualiStrategyHint" class="mt-2 px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-sky-500/40 text-[11px] font-bold text-sky-200 mono"></div>
 
         <div class="mt-3 text-left">
           <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider mono mb-1">
@@ -1802,9 +1854,12 @@
           <span id="resTacticalRatingBadge" class="inline-block px-3 py-0.5 rounded-full text-xs font-black bg-fuchsia-500/25 text-fuchsia-200 border border-fuchsia-400 mono uppercase">
             🌟 戰術評級: S+ (96/100)
           </span>
+          <div id="resTacticalBreakdown" class="px-2.5 py-0.5 rounded-lg bg-slate-950/85 border border-fuchsia-500/35 text-[10px] font-bold text-fuchsia-200 mono"></div>
           <span id="resDrivingStyleBadge" class="inline-block px-3 py-0.5 rounded-full text-xs font-black bg-cyan-500/20 text-cyan-200 border border-cyan-400/60 mono">
             ⚖️ 駕駛風格: 全能均衡車手
           </span>
+          <span id="resTtPbBadge" class="hidden inline-block px-3 py-0.5 rounded-full text-xs font-black bg-indigo-500/25 text-indigo-200 border border-indigo-400 mono"></span>
+          <div id="resHighlightsRow" class="flex flex-wrap items-center justify-center gap-1 pt-1"></div>
         </div>
         <h2 id="resTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-2">伊莫拉完賽結算</h2>
         <p id="resCarUsed" class="text-xs text-slate-400 mono mt-0.5">模式：街機模式 (8車AI) ｜ 車輛：平衡型 (Balanced)</p>
@@ -1886,6 +1941,9 @@
           <canvas id="resLapChartCanvas" width="520" height="82" class="w-full h-[74px] sm:h-[82px] mb-1.5 rounded-lg bg-slate-950/95 border border-slate-800"></canvas>
           <div id="resStintTelemetryList" class="modal-scroll bg-slate-950/85 border border-slate-800 rounded-xl p-2 text-[11px] mono space-y-1.5 max-h-36 overflow-y-auto">
           </div>
+          <div id="resEngineerDebrief" class="mt-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900/95 border border-cyan-500/40 text-[10px] text-cyan-200 mono font-bold">
+            📻 工程師復盤: 表現穩健！
+          </div>
         </div>
         <!-- Career Financial & Target Reward Summary (Visible in Career Mode) -->
         <div id="resCareerSummary" class="hidden mt-3 bg-gradient-to-br from-slate-900 to-amber-950/40 border-2 border-amber-500/70 rounded-xl p-3 text-left">
@@ -1929,6 +1987,16 @@
             <div id="resCareerTop3Preview" class="text-[10px] text-slate-300 pt-1 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-1">
               <span>🏆 積分榜前三: --</span>
             </div>
+            <div class="pt-1">
+              <button id="btnToggleResStandings" type="button" class="w-full py-1 px-2 rounded bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-sky-300 font-bold mono transition flex items-center justify-between">
+                <span id="btnToggleResStandingsLabel">📊 展開完整 8 車年度積分榜</span>
+                <span id="btnToggleResStandingsArrow">▾</span>
+              </button>
+              <div id="resCareerFullStandingsDrawer" class="hidden mt-1 p-1.5 rounded-lg bg-slate-950/90 border border-slate-800 space-y-0.5 text-[10px] mono max-h-36 overflow-y-auto">
+              </div>
+            </div>
+            <!-- v8.1.0 Post-Race Rival R&D Benchmark -->
+            <div id="resRivalRdCompare" class="mt-2 px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-indigo-500/40 text-[10px] text-indigo-200 mono font-bold"></div>
             <div id="resSeasonFinaleBox" class="hidden mt-2 p-2.5 rounded-lg bg-gradient-to-r from-amber-500/25 via-yellow-500/20 to-amber-500/25 border-2 border-amber-400 text-center">
               <div id="resSeasonFinaleTitle" class="text-xs sm:text-sm font-black text-amber-300 mono">👑 賽季收官總決算 · WORLD CHAMPION!</div>
               <div id="resSeasonFinaleDesc" class="text-[11px] text-white mono mt-0.5">恭喜奪得年度車手總冠軍！獲發賽季獎金 +$100,000！</div>
@@ -1940,6 +2008,9 @@
         <div class="mt-4 flex flex-col sm:flex-row gap-2">
           <button id="btnResultToMenu" type="button" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs sm:text-sm border border-slate-600 transition">
             🏠 回到主選單
+          </button>
+          <button id="btnCopyRaceReport" type="button" class="px-3 py-2.5 rounded-xl bg-cyan-950/90 hover:bg-cyan-900 text-cyan-200 font-bold text-xs sm:text-sm border border-cyan-500/60 transition whitespace-nowrap">
+            📋 複製戰報
           </button>
           <button id="btnResultNextGP" type="button" class="hidden flex-1 px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition">
             🏆 下一站大獎賽
@@ -2803,6 +2874,9 @@
       const dict = I18N[lang] || I18N.zh;
 
       document.getElementById('btnToggleLang').textContent = dict.langBtn;
+      if (typeof updateRandomTrackBtnLabel === 'function') updateRandomTrackBtnLabel();
+      if (typeof updateRandomCarBtnLabel === 'function') updateRandomCarBtnLabel();
+      if (typeof updateLiveryWorkshopUI === 'function') updateLiveryWorkshopUI();
       document.getElementById('menuLangBtn').textContent = dict.langBtn;
       document.getElementById('btnCarSelect').textContent = dict.menuBtn;
       document.getElementById('btnResetCar').textContent = dict.resetBtn;
@@ -3372,7 +3446,67 @@
       { id: 'rnd_department_max',      icon: '🔧', reward: 30000, zhTitle: '單一部門研發滿級', jaTitle: 'R&D部門MAX開発',       enTitle: 'R&D Dept Maxed',         zhDesc: '於生涯車隊總部將任一研發部門 (引擎/空力/傳動/轉向) 升級至 Lv.5 滿級', jaDesc: 'キャリアR&Dでいずれかの開発部門をLv.5 MAXまで強化',              enDesc: 'Upgrade any Career R&D department to Lv.5 Max' },
       { id: 'full_factory_spec',       icon: '🏭', reward: 80000, zhTitle: '全車廠滿級工廠賽車', jaTitle: 'フルワークス仕様完成', enTitle: 'Full Factory Spec',      zhDesc: '於生涯車隊總部將四大 R&D 研發部門全數升級至 Lv.5 滿級 (20/20)',    jaDesc: 'キャリアR&Dの全4部門をLv.5 MAX(20/20)まで完全開発',              enDesc: 'Max out all 4 Career R&D departments to Lv.5 (20/20 total)' },
       { id: 'lap_pace_master',         icon: '⏱️', reward: 32000, zhTitle: '單圈配速零誤差',   jaTitle: 'ラップペース精密王',   enTitle: 'Lap Pace Master',        zhDesc: '於生涯模式正賽跑出 ≥96% 單圈配速穩定度並完賽前 5 名',               jaDesc: 'キャリア決勝でラップ安定度96%以上を記録しTop5完走',                enDesc: 'Achieve ≥96% lap pace consistency in a Career race & finish Top 5' },
-      { id: 'sector_sweep_king',       icon: '🟣', reward: 60000, zhTitle: '全場四紫段清盤王', jaTitle: 'パープル4連発優勝王',  enTitle: 'Purple Sector Sweep',    zhDesc: '於生涯模式正賽累計跑出 ≥4 個全場最快紫段且零罰時奪得 P1 冠軍',      jaDesc: 'キャリア決勝で全体最速パープル4回以上＆罰則0回でP1優勝',         enDesc: 'Set ≥4 Purple Sectors with 0 penalties and win P1 in Career mode' }
+      { id: 'sector_sweep_king',       icon: '🟣', reward: 60000, zhTitle: '全場四紫段清盤王', jaTitle: 'パープル4連発優勝王',  enTitle: 'Purple Sector Sweep',    zhDesc: '於生涯模式正賽累計跑出 ≥4 個全場最快紫段且零罰時奪得 P1 冠軍',      jaDesc: 'キャリア決勝で全体最速パープル4回以上＆罰則0回でP1優勝',         enDesc: 'Set ≥4 Purple Sectors with 0 penalties and win P1 in Career mode' },
+      { id: 'career_veteran_10',       icon: '🏁', reward: 35000, zhTitle: '生涯十戰老將',     jaTitle: 'キャリア10戦ベテラン', enTitle: '10-Race Veteran',        zhDesc: '於生涯模式累計完成 ≥10 場大獎賽正賽',                               jaDesc: 'キャリアモードで累計10戦以上のグランプリ決勝を完走',             enDesc: 'Complete ≥10 Career Grand Prix races' },
+      { id: 'five_wins_club',          icon: '🏆', reward: 65000, zhTitle: '生涯五冠王俱樂部', jaTitle: '通算5勝クラブ',        enTitle: '5-Win Club',             zhDesc: '於生涯模式累計奪得 ≥5 座分站 P1 冠軍獎盃',                          jaDesc: 'キャリアモードで通算5勝以上のグランプリ優勝を達成',               enDesc: 'Win ≥5 Career Grand Prix races' },
+      { id: 'podium_collector_10',     icon: '🍾', reward: 36000, zhTitle: '頒獎台十冠常客',   jaTitle: '表彰台10回常連',       enTitle: '10-Podium Collector',    zhDesc: '於生涯模式累計登上頒獎台 (P1~P3) 達 10 次以上',                     jaDesc: 'キャリアモードで通算10回以上の表彰台(P1〜P3)を獲得',              enDesc: 'Achieve ≥10 Career Grand Prix podium finishes (P1-P3)' },
+      { id: 'world_championship_double',icon:'🌟', reward: 90000, zhTitle: '雙料世界冠軍傳奇', jaTitle: '2度目の世界王者',      enTitle: 'Double World Champion',  zhDesc: '於生涯模式累計奪得 ≥2 座年度車手總冠軍獎盃',                        jaDesc: 'キャリアモードで通算2回以上のワールドチャンピオンを獲得',          enDesc: 'Win ≥2 Career World Drivers Championships' },
+      { id: 'constructor_champion',     icon: '🏗️', reward: 75000, zhTitle: '製造商車隊總冠軍', jaTitle: 'コンストラクターズ王者', enTitle: 'Constructors Champion',  zhDesc: '於生涯模式帶領車隊奪得年度製造商車隊積分榜 P1 總冠軍',               jaDesc: 'キャリアモードでコンストラクターズランキングP1総合優勝を達成',    enDesc: 'Lead your team to P1 in the Career Constructors Championship' },
+      { id: 'double_crown_legend',      icon: '👑', reward: 120000, zhTitle: '雙冠王傳奇 · 120大滿貫', jaTitle: 'ダブルクラウン伝説', enTitle: 'Double Crown Legend',    zhDesc: '於單一賽季同時包辦年度車手總冠軍與製造商車隊總冠軍 (120 成就里程碑)', jaDesc: '1シーズンでドライバー＆コンストラクターズ両王座を同時制覇(120達成)', enDesc: 'Sweep both Drivers & Constructors Championships in a single season (120th Milestone)' },
+      { id: 'wire_to_wire_leader',      icon: '🏁', reward: 62000, zhTitle: '起跑領跑到終點',   jaTitle: '全周トップ独走優勝',   enTitle: 'Wire-to-Wire Leader',    zhDesc: '從 P1 竿位起跑且全程維持第 1 名領跑至終點奪冠（零罰時）',           jaDesc: 'P1ポールから一度も首位を譲らずペナルティ0回で完全優勝',            enDesc: 'Lead every lap from P1 Pole to the checkered flag with 0 penalties' },
+      { id: 'undercut_king',            icon: '⚡', reward: 45000, zhTitle: '進站超越大師',     jaTitle: 'アンダーカット職人',   enTitle: 'Undercut King',          zhDesc: '單場正賽執行進站策略並較起跑格淨進步 ≥3 名登上頒獎台 P1~P3',       jaDesc: '決勝でピット戦略を決めスタートから3つ以上順位を上げP1〜P3表彰台獲得', enDesc: 'Pit in a race, gain ≥3 net positions from grid start & finish Top 3' },
+      { id: 'hazard_avoider',           icon: '🛡️', reward: 32000, zhTitle: '零碰撞閃避專家',   jaTitle: '無傷の回避スペシャリスト', enTitle: 'Hazard Avoider',      zhDesc: '單場正賽維持鼻翼 100% 無損且零罰時並完賽前 5 名',                  jaDesc: '決勝でフロントウィング100%無傷＆罰則0回でTop5完走',                enDesc: 'Maintain 100% front wing integrity with 0 penalties & finish Top 5' },
+      { id: 'clean_sweep_season_pro',   icon: '🏆', reward: 68000, zhTitle: '全賽季潔淨王者',   jaTitle: 'クリーン王座マスター', enTitle: 'Clean Sweep Pro',        zhDesc: '單場維持鼻翼 ≥96%、零罰時、完成 ≥1 次超車並奪得 P1 冠軍',           jaDesc: '決勝でウィング96%以上・罰則0回・オーバーテイク1回以上でP1優勝',       enDesc: 'Win P1 with ≥96% wing integrity, 0 penalties & ≥1 overtake' },
+      { id: 'engineer_favorite',        icon: '📻', reward: 36000, zhTitle: '工程師完美執行獎', jaTitle: 'エンジニア絶賛賞',     enTitle: 'Engineer Favorite',      zhDesc: '單場正賽達成零罰時、鎖死 <0.3s、零砂石且黃金胎溫 ≥75% 完賽前 5 名',  jaDesc: '決勝で罰則0回・ロック0.3s未満・グラベル0s・最適温度75%以上でTop5',   enDesc: 'Finish Top 5 with 0 penalties, <0.3s lockup, 0s gravel & ≥75% opt temp' },
+      { id: 'centurion_25_races',       icon: '🏅', reward: 100000, zhTitle: '廿五戰傳奇車手',  jaTitle: 'キャリア25戦の鉄人',   enTitle: '25-Race Legend',         zhDesc: '於生涯模式累計完成 ≥25 場大獎賽正賽里程碑',                          jaDesc: 'キャリアモードで累計25戦以上のグランプリ決勝を完走',             enDesc: 'Complete ≥25 Career Grand Prix races milestone' },
+      { id: 'rival_nemesis_3',          icon: '🔥', reward: 38000, zhTitle: '宿敵三連斬',       jaTitle: '宿敵3連勝キラー',      enTitle: 'Rival Nemesis (3x)',     zhDesc: '於生涯模式連續 3 站大獎賽完賽名次皆壓制當站宿敵',                    jaDesc: 'キャリアモードで3戦連続ライバルに先着して完走',                  enDesc: 'Beat your Career Rival in 3 consecutive Grand Prix races' },
+      { id: 'rival_destroyer_10',       icon: '⚔️', reward: 72000, zhTitle: '宿敵十勝終結者',   jaTitle: '宿敵通算10勝王',       enTitle: 'Rival Destroyer (10x)',  zhDesc: '於生涯模式累計擊敗當站宿敵達 10 次以上',                             jaDesc: 'キャリアモードで通算10回以上ライバルに勝利',                     enDesc: 'Beat your Career Rival 10+ times across your Career' },
+      { id: 'points_century',           icon: '💯', reward: 45000, zhTitle: '單季百分俱樂部',   jaTitle: 'シーズン100pt突破',    enTitle: '100-Point Season',       zhDesc: '於單一生涯賽季車手年度積分榜累計突破 ≥100 PTS',                     jaDesc: '1シーズンでドライバーズポイント100点以上を獲得',                 enDesc: 'Reach ≥100 Drivers Championship points in a single Career season' },
+      { id: 'points_double_century',    icon: '🌟', reward: 85000, zhTitle: '單季兩百分霸主',   jaTitle: 'シーズン200pt覇者',    enTitle: '200-Point Dominator',    zhDesc: '於單一生涯賽季車手年度積分榜累計突破 ≥200 PTS 統治級表現',          jaDesc: '1シーズンでドライバーズポイント200点以上の圧倒的成績を達成',     enDesc: 'Reach ≥200 Drivers Championship points in a single Career season' },
+      { id: 'speed_trap_335',           icon: '💨', reward: 40000, zhTitle: '335km/h 風洞極速王', jaTitle: '335km/h 最速スピード王', enTitle: '335km/h Speed Trap King', zhDesc: '於生涯模式正賽測速槍衝出 ≥335 km/h 極速並完賽前 5 名',              jaDesc: 'キャリア決勝でスピードトラップ335 km/h以上を記録しTop5完走',     enDesc: 'Hit ≥335 km/h in the Speed Trap during a Career race & finish Top 5' },
+      { id: 'slipstream_speed_king',    icon: '🌪️', reward: 65000, zhTitle: '尾流極速破紀錄王', jaTitle: 'スリップ最速記録王',   enTitle: 'Slipstream Speed King',  zhDesc: '於生涯正賽刷新該賽道歷史測速紀錄、累計尾流 ≥3.0s 並登上頒獎台 P1~P3', jaDesc: 'キャリア決勝でコース最高速を更新・スリップ3.0s以上でP1〜P3表彰台', enDesc: 'Break a circuit Speed Trap record with ≥3.0s slipstream & podium' },
+      { id: 'overtake_maniac_6',        icon: '⚔️', reward: 42000, zhTitle: '單場六連超車王',   jaTitle: '1戦6台抜きマスター',   enTitle: '6-Overtake Maniac',      zhDesc: '於生涯模式單場正賽完成 ≥6 次超車並完賽前 5 名',                      jaDesc: 'キャリア決勝で6回以上オーバーテイクを決めTop5完走',                enDesc: 'Complete ≥6 overtakes in a Career race and finish Top 5' },
+      { id: 'highlight_reel_driver',    icon: '✨', reward: 68000, zhTitle: '高光集錦車手',     jaTitle: 'ハイライトスター',     enTitle: 'Highlight Reel Driver',  zhDesc: '於生涯正賽單場同時觸發 ≥3 項賽後高光獎項膠囊並登上頒獎台 P1~P3',    jaDesc: 'キャリア決勝で3つ以上のハイライト実績を同時獲得しP1〜P3表彰台獲得',  enDesc: 'Earn ≥3 Race Highlight pills in a single Career race & podium' },
+      { id: 'front_row_lockout',        icon: '⚡', reward: 45000, zhTitle: '頭排起跑奪冠',     jaTitle: 'フロントロウ優勝',     enTitle: 'Front Row Winner',       zhDesc: '於生涯模式從 P1 或 P2 頭排起跑且零罰時並奪得 P1 冠軍',               jaDesc: 'キャリア決勝でP1またはP2フロントロウから罰則0回でP1優勝を達成',      enDesc: 'Start on the front row (P1/P2) with 0 penalties & win the Career GP' },
+      { id: 'perfect_launch_streak',    icon: '🚀', reward: 68000, zhTitle: '完美彈射統治王',   jaTitle: '完璧ローンチ覇者',     enTitle: 'Perfect Launch King',    zhDesc: '達成完美離合器彈射起跑 (+14%)、完成 ≥2 次超車或全程領跑並奪得 P1 冠軍', jaDesc: '完璧なローンチ(+14%)から2台抜きまたは全周首位でP1優勝を達成',    enDesc: 'Hit a Perfect Launch (+14%), make ≥2 overtakes or lead wire-to-wire & win P1' },
+      { id: 'hall_of_fame_10',          icon: '🗺️', reward: 65000, zhTitle: '十大賽道紀錄殿堂', jaTitle: '10コース殿堂入り',     enTitle: '10-Circuit Legend',      zhDesc: '於單圈名人堂累計締造 ≥10 條不同賽道的最速單圈紀錄',                  jaDesc: 'コース殿堂に10コース以上のベストラップ記録を刻む',                  enDesc: 'Hold personal best Hall of Fame lap records on ≥10 different circuits' },
+      { id: 'pole_and_fastest_lap',     icon: '⚡', reward: 75000, zhTitle: '桿位兼最快圈雙料', jaTitle: 'ポール＆最速ラップ',   enTitle: 'Pole & Fastest Lap',     zhDesc: '於生涯正賽從 P1 桿位起跑、締造賽道最快單圈並奪得 P1 冠軍',           jaDesc: 'キャリア決勝でP1ポール発進・コース最速ラップ・P1優勝を同時達成',    enDesc: 'Start P1 Pole, set the fastest lap & win the Career Grand Prix' },
+      { id: 'circuit_conqueror_10',     icon: '🌍', reward: 80000, zhTitle: '十大分站冠軍制霸', jaTitle: '10グランプリ制覇王',   enTitle: '10-Circuit Conqueror',   zhDesc: '於生涯模式累計在 ≥10 條不同傳奇賽道奪得 P1 分站冠軍',                jaDesc: 'キャリアモードで10以上の異なるサーキットでP1優勝を達成',            enDesc: 'Win a Career Grand Prix on ≥10 different legendary circuits' },
+      { id: 'grand_prix_140_legend',    icon: '👑', reward: 140000, zhTitle: '百四傳奇車王 · 140成就', jaTitle: '140冠伝説王者',  enTitle: 'GP 140 Legend',          zhDesc: '於生涯正賽零罰時、執行進站策略奪冠且戰術評級 ≥90 分（140 成就里程碑）', jaDesc: 'キャリア決勝で罰則0回・ピット実施＆戦術評価90点以上でP1優勝(140達成)', enDesc: 'Win Career P1 with 0 penalties, 1+ pit stop & ≥90 tactical score (140th Milestone)' },
+      { id: 'trophy_collector_25',      icon: '🏅', reward: 45000, zhTitle: '廿五獎盃收藏家',   jaTitle: '25トロフィー収集家',   enTitle: '25-Trophy Collector',    zhDesc: '於生涯成就陳列室累計解鎖 ≥25 項車手生涯成就',                        jaDesc: 'トロフィールームで通算25個以上のキャリア実績を解除',               enDesc: 'Unlock ≥25 Career Driver Achievements in the Trophy Room' },
+      { id: 'trophy_collector_50',      icon: '👑', reward: 95000, zhTitle: '五十榮譽傳奇殿堂', jaTitle: '50トロフィー殿堂王',   enTitle: '50-Trophy Hall Legend',  zhDesc: '於生涯成就陳列室累計解鎖 ≥50 項車手生涯成就',                        jaDesc: 'トロフィールームで通算50個以上のキャリア実績を解除',               enDesc: 'Unlock ≥50 Career Driver Achievements in the Trophy Room' },
+      { id: 'wet_race_winner',          icon: '🌧️', reward: 50000, zhTitle: '濕地雨戰冠軍',     jaTitle: 'ウェットレース覇者',   enTitle: 'Wet Race Winner',        zhDesc: '於賽道濕度 ≥30% 或使用半雨／全雨胎的生涯正賽奪得 P1 冠軍',             jaDesc: 'ウェット路面(湿度30%以上)またはレインタイヤでキャリアP1優勝',       enDesc: 'Win a Career GP in ≥30% track wetness or on Inter/Wet tires' },
+      { id: 'tactical_s_plus_master',   icon: '🌟', reward: 85000, zhTitle: 'S+ 傳奇戰術大師',  jaTitle: 'S+ 伝説戦術マスター',  enTitle: 'S+ Tactical Master',     zhDesc: '於生涯正賽奪得 P1 冠軍並達成最高級別 S+ 戰術評級 (≥90 分)',          jaDesc: 'キャリア決勝でP1優勝＆最高評価S+(90点以上)を達成',                 enDesc: 'Win Career P1 and earn the highest S+ Tactical Rating (≥90 pts)' },
+      { id: 'grand_slam_weekend',       icon: '👑', reward: 120000, zhTitle: '生涯週末大滿貫',   jaTitle: 'キャリアグランドスラム', enTitle: 'Career Grand Slam',     zhDesc: '於生涯正賽從 P1 竿位起跑、全程領跑不失領先、創最快單圈並奪冠',     jaDesc: 'キャリア決勝でPP・全周トップ・ファステスト・優勝の完全制覇を達成', enDesc: 'Career P1 Pole, lead every lap wire-to-wire, fastest lap & race win' },
+      { id: 'clean_pit_champion',       icon: '🔧', reward: 55000, zhTitle: '完美進站奪冠王',   jaTitle: '完璧ピット優勝王',     enTitle: 'Clean Pit Champion',     zhDesc: '於生涯正賽至少進站 1 次、最快換胎 <2.20 秒且零罰時奪得 P1 冠軍',   jaDesc: 'キャリア決勝でピット作業2.20秒未満＆ペナルティゼロでP1優勝を達成',   enDesc: 'Win Career P1 with ≥1 pit stop, <2.20s stop & 0s pit penalty' },
+      { id: 'underdog_giant_killer',    icon: '🦊', reward: 68000, zhTitle: '以弱勝強屠龍者',   jaTitle: '下克上ジャイキリ王',   enTitle: 'Underdog Giant-Killer',  zhDesc: '於我方平均 R&D 等級落後頂尖 AI ≥1.0 級時奪得生涯正賽 P1 冠軍',      jaDesc: '自軍平均R&Dが最強AIより1.0以上低い状態でキャリアP1優勝を達成',       enDesc: 'Win Career P1 with avg R&D ≥1.0 Lv below top AI rival' },
+      { id: 'rd_parity_victor',         icon: '⚙️', reward: 90000, zhTitle: '廠隊技術封頂奪冠', jaTitle: 'ワークス完全体王者',   enTitle: 'Works Spec Champion',    zhDesc: '將 4 大 R&D 部門全數升至 Lv.5 滿級並奪得生涯正賽 P1 冠軍',         jaDesc: '4部門すべてのR&DをLv.5上限まで開発しキャリアP1優勝を達成',           enDesc: 'Max all 4 R&D departments to Lv.5 and win a Career P1 GP' },
+      { id: 'street_circuit_ace',       icon: '🌃', reward: 62000, zhTitle: '街道夜戰專家',     jaTitle: '市街地ナイトレース覇者', enTitle: 'Street & Night Ace',    zhDesc: '於街道或夜間分站賽（摩納哥、新加坡、巴庫、吉達等）奪得生涯 P1 冠軍', jaDesc: '市街地・ナイトレース（モナコ・シンガポール等）でキャリアP1優勝',       enDesc: 'Win a Career P1 GP on any Street or Night circuit' },
+      { id: 'sesquicentennial_legend',  icon: '🏛️', reward: 150000, zhTitle: '十勝傳奇殿堂',    jaTitle: '通算10勝 伝説殿堂',    enTitle: '10-Win Legend Hall',     zhDesc: '於生涯模式累計奪得 10 座分站 P1 冠軍（紀念 150 成就里程碑）',       jaDesc: 'キャリア通算10勝を達成（150実績達成記念マイルストーン）',             enDesc: 'Reach 10 Career GP wins (150-Achievement Milestone)' },
+      { id: 'high_speed_specialist',    icon: '🚀', reward: 64000, zhTitle: '超高速殿堂霸主',   jaTitle: '超高速サーキット覇者', enTitle: 'High-Speed Specialist',  zhDesc: '於超高速分類賽道（蒙札、斯帕、銀石、紅牛環、吉達等）奪得生涯 P1 冠軍', jaDesc: '超高速コース（モンツァ・スパ・シルバーストン等）でキャリアP1優勝',     enDesc: 'Win a Career P1 GP on any High-Speed circuit' },
+      { id: 'technical_apex_master',    icon: '🦅', reward: 64000, zhTitle: '技術多彎彎心大師', jaTitle: 'テクニカルコース覇者', enTitle: 'Technical Apex Master',  zhDesc: '於技術多彎分類賽道（鈴鹿、伊莫拉、英特拉格斯、贊德沃特等）奪得生涯 P1', jaDesc: 'テクニカルコース（鈴鹿・イモラ・ザントフォールト等）でキャリアP1優勝', enDesc: 'Win a Career P1 GP on any Technical circuit' },
+      { id: 'front_row_qualifying',     icon: '⚡', reward: 36000, zhTitle: '前排起跑菁英',     jaTitle: 'フロントロー常連',     enTitle: 'Front Row Qualifier',    zhDesc: '於生涯模式一圈決勝排位賽奪得 P1 或 P2 前排頭排起跑資格',         jaDesc: 'キャリア1周予選でP1またはP2フロントローを獲得',                       enDesc: 'Qualify P1 or P2 on the Front Row in a Career Q3 shootout' },
+      { id: 'last_to_podium_charge',    icon: '🚀', reward: 75000, zhTitle: '末位逆襲頒獎台',   jaTitle: '最後尾から表彰台',     enTitle: 'Last-to-Podium Charge',  zhDesc: '於生涯正賽從 P8 最後一格起跑並一路超車強勢登上前三名頒獎台',       jaDesc: 'キャリア決勝で最後尾P8スタートから3位以内表彰台フィニッシュ',         enDesc: 'Start P8 last on the grid and charge to a Career Top 3 podium' },
+      { id: 'clean_air_dominator',      icon: '💨', reward: 52000, zhTitle: '乾淨氣流統治者',   jaTitle: 'クリーンエア支配者',   enTitle: 'Clean Air Dominator',    zhDesc: '於生涯正賽全場陷入彎中亂流累積 <2.0 秒並奪得 P1 冠軍完賽',         jaDesc: 'キャリア決勝でダーティエア滞在2.0秒未満のままP1優勝を達成',           enDesc: 'Win Career P1 with <2.0s total time spent in Dirty Air' },
+      { id: 'wet_weather_quali_ace',    icon: '🌧️', reward: 48000, zhTitle: '雨戰排位專家',     jaTitle: 'ウェット予選の名手',   enTitle: 'Wet Qualifying Ace',     zhDesc: '於賽道濕度 ≥25% 或使用雨胎的生涯排位賽奪得 Top 3 前三起跑格位',     jaDesc: '路面湿度25%以上またはレインタイヤのキャリア予選でTop3グリッド獲得',   enDesc: 'Qualify Top 3 in a Career shootout with ≥25% wetness or Inter/Wet tires' },
+      { id: 'zero_lockup_master',       icon: '🛞', reward: 44000, zhTitle: '零鎖死煞車大師',   jaTitle: 'ノーロックアップ職人', enTitle: 'Zero Lockup Master',     zhDesc: '於生涯正賽全程保持零重煞鎖死（鎖死累計 <0.05 秒）並完賽前三名',     jaDesc: 'キャリア決勝でロックアップ0.05秒未満のまま3位以内表彰台完走',       enDesc: 'Finish Career Top 3 with <0.05s total heavy brake lockup time' },
+      { id: 'fuel_saver_victor',        icon: '⛽', reward: 56000, zhTitle: '節油大師封王',     jaTitle: '燃費マネジメント王者', enTitle: 'Fuel Saver Victor',      zhDesc: '於 3 圈以上生涯正賽剩餘油量 ≥8% 並奪得 P1 冠軍完賽',                  jaDesc: '3周以上のキャリア決勝で燃料8%以上を残してP1優勝を達成',               enDesc: 'Win a ≥3-lap Career P1 GP with ≥8% fuel remaining at the flag' },
+      { id: 'consistency_98_ace',       icon: '📏', reward: 66000, zhTitle: '98% 神級節奏大師', jaTitle: '98% 精密ペース職人',   enTitle: '98% Pace Metronome',     zhDesc: '於 3 圈以上生涯正賽達成 ≥98% 單圈配速穩定度並奪得 Top 3 頒獎台',      jaDesc: '3周以上のキャリア決勝でラップ安定度98%以上＆3位以内表彰台を達成',     enDesc: 'Finish Top 3 in a ≥3-lap Career GP with ≥98% lap pace consistency' },
+      { id: 'apex_century_60',          icon: '🏆', reward: 160000, zhTitle: '生涯 60 站傳奇老將', jaTitle: '通算60戦 鉄人レジェンド', enTitle: '60-GP Iron Veteran',   zhDesc: '累計完成 60 場生涯大獎賽正賽出賽（紀念 160 項成就里程碑）',          jaDesc: 'キャリア決勝通算60戦出走を達成（160実績達成記念マイルストーン）',       enDesc: 'Complete 60 Career GP starts (160-Achievement Milestone)' },
+      { id: 'undercut_pioneer',         icon: '🔧', reward: 50000, zhTitle: '精準進站節奏王',   jaTitle: 'アンダーカット職人',   enTitle: 'Pit Window Maestro',     zhDesc: '於 ≥3 圈生涯正賽完成 ≥1 次進站（換胎 <2.40 秒）且衝線胎耗 ≥55% 奪得 P1', jaDesc: '3周以上のキャリア決勝でピット2.40秒未満＆残量55%以上でP1優勝',       enDesc: 'Win a ≥3-lap Career P1 GP with ≥1 pit (<2.40s) & ≥55% tire wear left' },
+      { id: 'dry_to_wet_survivor',      icon: '🌦️', reward: 68000, zhTitle: '乾濕交替應變王',   jaTitle: '天候急変サバイバー',   enTitle: 'Crossover Tactician',    zhDesc: '於「動態天氣」生涯正賽完成至少 1 次進站調度並奪得 P1 冠軍',           jaDesc: 'ダイナミック天候のキャリア決勝でピット戦略を成功させP1優勝を達成',   enDesc: 'Win a Dynamic Weather Career P1 GP after executing ≥1 pit stop' },
+      { id: 'tactical_95_elite',        icon: '🌟', reward: 72000, zhTitle: '95+ 戰術大師',       jaTitle: '戦術評価95点以上達成', enTitle: '95+ Tactical Virtuoso',  zhDesc: '於生涯正賽五維度戰術評級奪得 ≥95/100 分 S+ 頂級評價',                jaDesc: 'キャリア決勝で5次元戦術評価95点以上（S+）を獲得',                   enDesc: 'Score ≥95/100 in the 5-Dimension Tactical Rating in a Career GP' },
+      { id: 'corner_apex_sniper',       icon: '🎯', reward: 54000, zhTitle: '無損滿分控胎王',   jaTitle: '無傷＆タイヤ完璧管理', enTitle: 'Zero-Damage Tire Boss',  zhDesc: '於生涯正賽奪得前三名並同時拿到車損 15/15 與胎控 10/10 滿分',         jaDesc: 'キャリア決勝で3位以内かつ車体15/15・タイヤ管理10/10満点を獲得',     enDesc: 'Finish Career Top 3 with 15/15 Wing & 10/10 Tire tactical sub-scores' },
+      { id: 'all_weather_podium',       icon: '🌧️', reward: 50000, zhTitle: '暴雨頒獎台勇者',   jaTitle: '豪雨表彰台の勇者',     enTitle: 'Rainstorm Podium Hero',  zhDesc: '於「雨戰 Rain」天氣模式下的生涯正賽強勢完賽 Top 3 頒獎台',           jaDesc: '「雨 Rain」天候のキャリア決勝で3位以内表彰台フィニッシュを達成',     enDesc: 'Finish Top 3 on the podium in a Career GP set to Rain weather' },
+      { id: 'two_stop_strategist',      icon: '🔄', reward: 62000, zhTitle: '雙停戰術大師',     jaTitle: '2ストップ戦略の鬼',    enTitle: 'Two-Stop Mastermind',    zhDesc: '於 ≥5 圈生涯正賽執行至少 2 次進站換胎並依然奪得 P1 冠軍',             jaDesc: '5周以上のキャリア決勝で2回以上のピット戦略を実行しP1優勝を達成',     enDesc: 'Win a ≥5-lap Career P1 GP after executing ≥2 pit stops' },
+      { id: 'wet_setup_master',         icon: '🌧️', reward: 48000, zhTitle: '濕地調校大師',     jaTitle: 'ウェット設定マスター', enTitle: 'Wet Setup Maestro',      zhDesc: '使用「雨戰濕地設定」於雨戰或動態天氣生涯正賽奪得 P1 冠軍',           jaDesc: '「雨天ウェット設定」を使用し、雨・ダイナミック天候キャリア決勝でP1優勝', enDesc: 'Win a Rain or Dynamic Weather Career P1 GP using Wet Setup' },
+      { id: 'highspeed_setup_ace',      icon: '🚀', reward: 55000, zhTitle: '低風阻破風極速王', jaTitle: 'ローダウンフォース王者', enTitle: 'Low-Drag Rocket Ace',  zhDesc: '使用「低風阻極速調校」於生涯正賽飆出 ≥320 km/h 極速並奪得 P1 冠軍',   jaDesc: '「低ドラッグ設定」で最高速320km/h以上を記録しキャリア決勝P1優勝',   enDesc: 'Win a Career P1 GP with Low Drag setup while reaching ≥320 km/h' },
+      { id: 'high_downforce_king',      icon: '🦅', reward: 52000, zhTitle: '高下壓力彎道王者', jaTitle: 'ハイダウンフォース覇者', enTitle: 'High-Downforce King',    zhDesc: '使用「高下壓力彎道調校」於技術多彎分類賽道奪得生涯正賽 P1 冠軍',     jaDesc: '「高ダウンフォース設定」でテクニカルコースのキャリア決勝P1優勝',       enDesc: 'Win a Career P1 GP on a Technical circuit using High Downforce setup' },
+      { id: 'career_30_podiums_elite',  icon: '🏅', reward: 170000, zhTitle: '生涯 30 座頒獎台大師', jaTitle: '通算30回表彰台の鉄人', enTitle: '30-Podiums Career Elite', zhDesc: '於生涯模式累計登上 30 次前三名頒獎台（紀念 170 項成就里程碑）',     jaDesc: 'キャリア通算30回の表彰台を達成（170実績達成記念マイルストーン）',       enDesc: 'Achieve 30 Career GP podium finishes (170-Achievement Milestone)' },
+      { id: 'drs_ers_double_threat',    icon: '⚡', reward: 52000, zhTitle: 'DRS+ERS 雙能推進王', jaTitle: 'DRS+ERS 二刀流王者',   enTitle: 'DRS+ERS Dual Master',    zhDesc: '於生涯正賽同時累積開啟 DRS ≥3.0 秒與 ERS ≥3.0 秒並奪得 P1 冠軍',     jaDesc: 'キャリア決勝でDRS3.0秒以上＆ERS3.0秒以上使用しP1優勝を達成',         enDesc: 'Win Career P1 while deploying both DRS ≥3.0s and ERS ≥3.0s' },
+      { id: 'clean_lap_sprint_king',    icon: '🧹', reward: 58000, zhTitle: '零越界無瑕奪冠',     jaTitle: 'コース逸脱ゼロ完勝王', enTitle: 'Track-Limits Purist',    zhDesc: '於生涯正賽駛入草地／砂石累積 <0.5 秒且零進站罰時奪得 P1 冠軍',       jaDesc: 'キャリア決勝でコースアウト0.5秒未満＆ピット罰則ゼロでP1優勝',         enDesc: 'Win Career P1 with <0.5s off-track time and 0s pit penalty' },
+      { id: 'braking_trail_pro',        icon: '🛑', reward: 46000, zhTitle: '循跡煞車專家',       jaTitle: 'トレイルブレーキ職人', enTitle: 'Trail-Braking Pro',      zhDesc: '於技術多彎或街道賽道生涯正賽保持鎖死 <0.15 秒並奪得 P1 冠軍',       jaDesc: 'テクニカル・市街地キャリア決勝でロックアップ0.15秒未満でP1優勝',     enDesc: 'Win Career P1 on Technical/Street circuits with <0.15s brake lockup' },
+      { id: 'first_lap_clean_launch',   icon: '🚦', reward: 42000, zhTitle: '起跑零碰撞領航',     jaTitle: '完璧発進＆無傷フィニッシュ', enTitle: 'Clean Launch & Wing', zhDesc: '於生涯正賽達成完美起跑並保持前翼 100% 無傷完賽 Top 3 頒獎台',     jaDesc: 'キャリア決勝で完璧スタート＆フロントウイング100%無傷で表彰台完走', enDesc: 'Score a Perfect Launch and 100% front wing integrity for a Career podium' }
     ];
 
     let careerData = {
@@ -3397,6 +3531,7 @@
       lastMode: 'arcade',
       unlockedAchievements: [],
       trackRecords: {},
+      trackSpeedRecords: {},
       headhuntOfferTeamId: null,
       top5Streak: 0,
       cleanRacesCount: 0,
@@ -3406,6 +3541,9 @@
       seasonBestPitSec: null,
       maxSpeedRecordKmh: 0,
       totalPrizeEarned: 0,
+      doubleCrownsCount: 0,
+      rivalWinsCount: 0,
+      rivalStreak: 0,
       liveryPreset: 'stock',
       customColors: null
     };
@@ -3440,6 +3578,9 @@
               },
               trackRecords: {
                 ...(parsed.trackRecords || {})
+              },
+              trackSpeedRecords: {
+                ...(parsed.trackSpeedRecords || {})
               },
               careerTracksDriven: Array.isArray(parsed.careerTracksDriven) ? parsed.careerTracksDriven : [],
               cleanRacesCount: typeof parsed.cleanRacesCount === 'number' ? parsed.cleanRacesCount : 0,
@@ -3646,10 +3787,31 @@
       }
       const records = (careerData && careerData.trackRecords) ? careerData.trackRecords : {};
       const recordedCount = SEASON_CALENDAR.filter(tk => records[tk] && typeof records[tk].lapMs === 'number').length;
+      const totalTrkCnt = SEASON_CALENDAR.length;
+      const pctDone = totalTrkCnt > 0 ? Math.round((recordedCount / totalTrkCnt) * 100) : 0;
       if (badge) {
         badge.textContent = currentLang === 'en'
-          ? `Records Set: ${recordedCount} / ${SEASON_CALENDAR.length}`
-          : (currentLang === 'ja' ? `記録樹立: ${recordedCount} / ${SEASON_CALENDAR.length} コース` : `已締造紀錄: ${recordedCount} / ${SEASON_CALENDAR.length} 站`);
+          ? `Records Set: ${recordedCount} / ${totalTrkCnt}`
+          : (currentLang === 'ja' ? `記録樹立: ${recordedCount} / ${totalTrkCnt} コース` : `已締造紀錄: ${recordedCount} / ${totalTrkCnt} 站`);
+      }
+      const hofProgTextEl = document.getElementById('hofProgText');
+      const hofProgBarEl = document.getElementById('hofProgBar');
+      const hofLastEl = document.getElementById('hofLastRecBadge');
+      if (hofProgTextEl) {
+        hofProgTextEl.textContent = currentLang === 'en'
+          ? `🗺️ Circuit Mastery: ${recordedCount} / ${totalTrkCnt} (${pctDone}%)`
+          : (currentLang === 'ja' ? `🗺️ コース制覇率: ${recordedCount} / ${totalTrkCnt} (${pctDone}%)` : `🗺️ 全賽道征服進度: ${recordedCount} / ${totalTrkCnt} (${pctDone}%)`);
+      }
+      if (hofProgBarEl) hofProgBarEl.style.width = `${pctDone}%`;
+      if (hofLastEl) {
+        const lastKey = careerData && careerData.lastRecordTrackKey;
+        if (lastKey && TRACKS[lastKey] && records[lastKey]) {
+          hofLastEl.textContent = currentLang === 'en'
+            ? `⚡ Latest: ${TRACKS[lastKey].shortName} (${formatTime(records[lastKey].lapMs)})`
+            : (currentLang === 'ja' ? `⚡ 最新記録: ${TRACKS[lastKey].shortName} (${formatTime(records[lastKey].lapMs)})` : `⚡ 最新破紀錄: ${TRACKS[lastKey].shortName} (${formatTime(records[lastKey].lapMs)})`);
+        } else {
+          hofLastEl.textContent = currentLang === 'en' ? 'Set a clean lap to record' : (currentLang === 'ja' ? 'タイム計測で記録更新' : '完成單圈即可登錄');
+        }
       }
       const setupIconMap = { high_downforce: '🦅High-DF', balanced: '⚖️Bal', low_drag: '🚀Low-Drag', wet_setup: '🌧️Wet' };
       container.innerHTML = SEASON_CALENDAR.map((tk, idx) => {
@@ -3663,7 +3825,8 @@
         const carStr = hasRec ? (rec.carName || 'Rosso GT') : (currentLang === 'en' ? 'No Record' : '尚無紀錄');
         const compBadgeMap = { soft: '🔴S', medium: '🟡M', hard: '⚪H', inter: '🟢I', wet: '🔵W' };
         const compStr = hasRec && rec.compound ? ` ${compBadgeMap[rec.compound] || ''}` : '';
-        const spdStr = hasRec && rec.maxKmh ? ` · ${rec.maxKmh}km/h` : '';
+        const bestTrackKmh = (careerData.trackSpeedRecords && careerData.trackSpeedRecords[tk]) ? careerData.trackSpeedRecords[tk] : (hasRec ? rec.maxKmh : 0);
+        const spdStr = bestTrackKmh ? ` · ⚡${bestTrackKmh}km/h` : '';
         const setupStr = hasRec ? `${setupIconMap[rec.setupKey] || '⚖️Bal'}${compStr}${spdStr}` : '-';
         return `
           <div class="${cardStyle} flex flex-col justify-between">
@@ -3680,6 +3843,8 @@
       }).join('');
     }
 
+    let trophyFilterMode = 'all';
+
     function renderTrophyRoomUI() {
       renderHallOfFameUI();
       const grid = document.getElementById('trophyRoomGrid');
@@ -3693,7 +3858,30 @@
             ? `解除済: ${unlocked.length} / ${ACHIEVEMENTS_CONFIG.length} (キャリアモード限定・研究開発資金へ加算)`
             : `已解鎖: ${unlocked.length} / ${ACHIEVEMENTS_CONFIG.length} (僅限「生涯模式」解鎖並獲得研發獎金)`);
       }
-      grid.innerHTML = ACHIEVEMENTS_CONFIG.map(ach => {
+      const totalAch = ACHIEVEMENTS_CONFIG.length;
+      const unlCnt = unlocked.length;
+      const lckCnt = Math.max(0, totalAch - unlCnt);
+      document.querySelectorAll('.trophy-filter-btn').forEach(btn => {
+        const fKey = btn.getAttribute('data-trophy-filter');
+        const isSel = (fKey === trophyFilterMode);
+        if (fKey === 'all') {
+          btn.textContent = currentLang === 'en' ? `All (${totalAch})` : (currentLang === 'ja' ? `すべて (${totalAch})` : `全部 (${totalAch})`);
+        } else if (fKey === 'unlocked') {
+          btn.textContent = currentLang === 'en' ? `Unlocked (${unlCnt})` : (currentLang === 'ja' ? `解除済 (${unlCnt})` : `已解鎖 (${unlCnt})`);
+        } else {
+          btn.textContent = currentLang === 'en' ? `Locked (${lckCnt})` : (currentLang === 'ja' ? `未解除 (${lckCnt})` : `未解鎖 (${lckCnt})`);
+        }
+        btn.className = isSel
+          ? 'trophy-filter-btn px-2 py-0.5 rounded font-extrabold bg-indigo-500 text-white border border-indigo-400 transition'
+          : 'trophy-filter-btn px-2 py-0.5 rounded font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition';
+      });
+      const filteredAchs = ACHIEVEMENTS_CONFIG.filter(ach => {
+        const isDone = unlocked.includes(ach.id);
+        if (trophyFilterMode === 'unlocked') return isDone;
+        if (trophyFilterMode === 'locked') return !isDone;
+        return true;
+      });
+      grid.innerHTML = filteredAchs.map(ach => {
         const isDone = unlocked.includes(ach.id);
         const title = currentLang === 'en' ? ach.enTitle : (currentLang === 'ja' ? ach.jaTitle : ach.zhTitle);
         const desc = currentLang === 'en' ? ach.enDesc : (currentLang === 'ja' ? ach.jaDesc : ach.zhDesc);
@@ -3713,6 +3901,24 @@
     }
 
     function updateLiveryWorkshopUI() {
+      const livPillEl = document.getElementById('menuLiveryStatusPill');
+      if (livPillEl) {
+        const curP = careerData.liveryPreset || 'stock';
+        const pDef = (typeof LIVERY_PRESETS !== 'undefined' && LIVERY_PRESETS[curP]) ? LIVERY_PRESETS[curP] : null;
+        const cMain = (careerData.customColors && careerData.customColors.colorMain) || (pDef && pDef.colorMain) || '#ef4444';
+        const cStripe = (careerData.customColors && careerData.customColors.colorStripe) || (pDef && pDef.colorStripe) || '#ffffff';
+        const cSpoil = (careerData.customColors && careerData.customColors.colorSpoiler) || (pDef && pDef.colorSpoiler) || '#111827';
+        const nameZh = { stock: '原廠塗裝', sakura: '櫻花粉限定', blackgold: '傳奇黑金', gulf: '海灣粉藍橘', aurora: '極光紫綠', champwhite: '冠軍純白', custom: '自訂混搭' };
+        const nameJa = { stock: '純正カラー', sakura: '桜ピンク', blackgold: 'ブラックゴールド', gulf: 'ガルフブルー', aurora: 'オーロラ', champwhite: 'チャンピオン白', custom: 'カスタム' };
+        const nameEn = { stock: 'Factory Stock', sakura: 'Sakura Pink', blackgold: 'Black & Gold', gulf: 'Gulf Blue/Orange', aurora: 'Aurora Violet', champwhite: 'Champ White', custom: 'Custom Mix' };
+        const lbl = currentLang === 'en' ? (nameEn[curP] || curP) : (currentLang === 'ja' ? (nameJa[curP] || curP) : (nameZh[curP] || curP));
+        const swatches = `<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-white/80 inline-block" style="background:${cMain}"></span><span class="w-2.5 h-2.5 rounded-full border border-white/80 inline-block" style="background:${cStripe}"></span><span class="w-2.5 h-2.5 rounded-full border border-white/80 inline-block" style="background:${cSpoil}"></span></span>`;
+        livPillEl.innerHTML = currentLang === 'en'
+          ? `<span>🎨 ACTIVE LIVERY: <strong class="text-white">${lbl}</strong></span>${swatches}`
+          : (currentLang === 'ja'
+            ? `<span>🎨 適用カラー: <strong class="text-white">${lbl}</strong></span>${swatches}`
+            : `<span>🎨 當前塗裝方案: <strong class="text-white">${lbl}</strong></span>${swatches}`);
+      }
       const curPreset = careerData.liveryPreset || 'stock';
       document.querySelectorAll('.livery-preset-btn').forEach(btn => {
         const pKey = btn.getAttribute('data-livery');
@@ -5935,6 +6141,33 @@
       if (rejoinBadgeEl && typeof computePredictedPitRejoin === 'function') {
         const rj = computePredictedPitRejoin();
         rejoinBadgeEl.textContent = rj.shortLabel;
+      // v8.8.0 Live Pit Window Strategy Callout
+      const pitWinEl = document.getElementById('hudPitWindowCallout');
+      if (pitWinEl) {
+        const wet = raceState.trackWetness || 0;
+        const wear = car.tireWear ?? 100;
+        const wing = car.frontWingHealth ?? 100;
+        const comp = car.tireCompound || 'soft';
+        if (raceState.isQualifyingSession || selectedGameMode === 'timetrial') {
+          pitWinEl.textContent = currentLang === 'en' ? '⚡ HOTLAP PACE' : (currentLang === 'ja' ? '⚡ アタック全開' : '⚡ 全力衝刺單圈');
+          pitWinEl.className = 'px-1 py-0.5 rounded bg-slate-950/90 border border-indigo-500/40 text-[8px] font-extrabold text-indigo-200 mono text-center whitespace-nowrap truncate';
+        } else if (wing < 55) {
+          pitWinEl.textContent = currentLang === 'en' ? '🔴 BOX: WING DMG!' : (currentLang === 'ja' ? '🔴 要ピット: 翼破損' : '🔴 進站: 前翼受損!');
+          pitWinEl.className = 'px-1 py-0.5 rounded bg-red-950/90 border border-red-400 text-[8px] font-black text-red-200 mono text-center whitespace-nowrap truncate animate-pulse';
+        } else if (wet >= 40 && comp !== 'wet' && comp !== 'inter') {
+          pitWinEl.textContent = currentLang === 'en' ? '🔵 BOX: WET TIRES!' : (currentLang === 'ja' ? '🔵 要ピット: 雨タイヤ' : '🔵 進站: 急轉雨胎!');
+          pitWinEl.className = 'px-1 py-0.5 rounded bg-sky-950/90 border border-sky-400 text-[8px] font-black text-sky-200 mono text-center whitespace-nowrap truncate animate-pulse';
+        } else if (wet < 12 && (comp === 'wet' || comp === 'inter')) {
+          pitWinEl.textContent = currentLang === 'en' ? '🟡 BOX: DRY SLICKS!' : (currentLang === 'ja' ? '🟡 要ピット: ドライへ' : '🟡 進站: 轉乾換光頭胎!');
+          pitWinEl.className = 'px-1 py-0.5 rounded bg-amber-950/90 border border-amber-400 text-[8px] font-black text-amber-200 mono text-center whitespace-nowrap truncate animate-pulse';
+        } else if (wear <= 32 && raceState.lap < raceState.totalLaps) {
+          pitWinEl.textContent = currentLang === 'en' ? '🟠 PIT WINDOW OPEN' : (currentLang === 'ja' ? '🟠 ピット窓開放' : '🟠 進站窗口開啟!');
+          pitWinEl.className = 'px-1 py-0.5 rounded bg-amber-500/20 border border-amber-400 text-[8px] font-black text-amber-300 mono text-center whitespace-nowrap truncate';
+        } else {
+          pitWinEl.textContent = currentLang === 'en' ? '🟢 STAY OUT · PUSH' : (currentLang === 'ja' ? '🟢 ステイアウト' : '🟢 續留場上推進');
+          pitWinEl.className = 'px-1 py-0.5 rounded bg-slate-950/90 border border-emerald-500/40 text-[8px] font-extrabold text-emerald-300 mono text-center whitespace-nowrap truncate';
+        }
+      }
         rejoinBadgeEl.className = rj.vscSave
           ? 'px-1 py-0.5 rounded bg-amber-500/25 border border-amber-400 text-[8px] font-black text-amber-200 mono text-center whitespace-nowrap truncate'
           : (rj.cleanAir
@@ -6159,6 +6392,28 @@
           ? `car-setup-btn px-2.5 py-0.5 rounded text-xs font-extrabold mono border ${selColor} shadow transition whitespace-nowrap`
           : 'car-setup-btn px-2.5 py-0.5 rounded text-xs font-bold mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition whitespace-nowrap';
       });
+      // v9.1.0 Setup Spec Preview Pill
+      const setupPrevEl = document.getElementById('menuSetupPreviewPill');
+      if (setupPrevEl && CAR_SETUP_PRESETS[selectedCarSetup]) {
+        const sp = CAR_SETUP_PRESETS[selectedCarSetup];
+        const fmtPct = (v) => {
+          const p = Math.round((v - 1) * 100);
+          return p >= 0 ? `+${p}%` : `${p}%`;
+        };
+        const spdS = fmtPct(sp.speedMult || 1);
+        const accS = fmtPct(sp.accelMult || 1);
+        const grpS = fmtPct(sp.gripMult || 1);
+        const trnS = fmtPct(sp.turnMult || 1);
+        const wrS = fmtPct(sp.wearMult || 1);
+        const wetExtra = sp.wetGripBonus && sp.wetGripBonus > 1
+          ? (currentLang === 'en' ? ` · 🌧️Wet +${Math.round((sp.wetGripBonus - 1) * 100)}%` : (currentLang === 'ja' ? ` · 🌧️雨天 +${Math.round((sp.wetGripBonus - 1) * 100)}%` : ` · 🌧️濕地 +${Math.round((sp.wetGripBonus - 1) * 100)}%`))
+          : '';
+        setupPrevEl.textContent = currentLang === 'en'
+          ? `${sp.icon} SETUP SPEC: Top ${spdS} · Acc ${accS} · Grip ${grpS} · Turn ${trnS} · TireWear ${wrS}${wetExtra}`
+          : (currentLang === 'ja'
+            ? `${sp.icon} セッティング: 最高速 ${spdS} · 加速 ${accS} · グリップ ${grpS} · 旋回 ${trnS} · 摩耗 ${wrS}${wetExtra}`
+            : `${sp.icon} 調校數值: 極速 ${spdS} · 加速 ${accS} · 抓地 ${grpS} · 轉向 ${trnS} · 胎耗 ${wrS}${wetExtra}`);
+      }
       const descEl = document.getElementById('carSetupDesc');
       if (descEl) {
         if (selectedCarSetup === 'high_downforce') descEl.textContent = dict.setupHighDfDesc || '';
@@ -6502,6 +6757,46 @@
       technical: ['monaco', 'singapore', 'imola', 'suzuka', 'interlagos', 'melbourne', 'barcelona', 'zandvoort', 'cota', 'shanghai', 'qatar', 'abudhabi']
     };
     let selectedTrackCategory = 'all';
+
+    // v8.3.0 Random Car Selector
+    function updateRandomCarBtnLabel() {
+      const btn = document.getElementById('btnRandomCar');
+      if (!btn) return;
+      btn.textContent = currentLang === 'en' ? '🎲 Random' : (currentLang === 'ja' ? '🎲 ランダム' : '🎲 隨機選車');
+    }
+    const btnRandomCarEl = document.getElementById('btnRandomCar');
+    if (btnRandomCarEl) {
+      btnRandomCarEl.addEventListener('click', () => {
+        if (typeof initAudio === 'function') initAudio();
+        const cards = [...document.querySelectorAll('.car-card')].map(c => c.getAttribute('data-car')).filter(k => k && CAR_SPECS[k]);
+        if (!cards.length) return;
+        const candidates = cards.length > 1 ? cards.filter(k => k !== selectedCarKey) : cards;
+        const picked = candidates[Math.floor(Math.random() * candidates.length)];
+        if (picked && typeof selectCar === 'function') {
+          selectCar(picked);
+        }
+      });
+    }
+
+    // v8.2.0 Random Track Roulette
+    function updateRandomTrackBtnLabel() {
+      const btn = document.getElementById('btnRandomTrack');
+      if (!btn) return;
+      btn.textContent = currentLang === 'en' ? '🎲 Random Track' : (currentLang === 'ja' ? '🎲 ランダム' : '🎲 隨機選道');
+    }
+    const btnRandomTrackEl = document.getElementById('btnRandomTrack');
+    if (btnRandomTrackEl) {
+      btnRandomTrackEl.addEventListener('click', () => {
+        if (typeof initAudio === 'function') initAudio();
+        const pool = (TRACK_CATEGORY_MAP[selectedTrackCategory] || TRACK_CATEGORY_MAP.all).filter(tk => TRACKS[tk]);
+        if (!pool.length) return;
+        const candidates = pool.length > 1 ? pool.filter(tk => tk !== selectedTrackKey) : pool;
+        const picked = candidates[Math.floor(Math.random() * candidates.length)];
+        if (picked && typeof selectTrack === 'function') {
+          selectTrack(picked);
+        }
+      });
+    }
 
     function updateTrackCategoryFilterUI() {
       const catTextMap = {
@@ -6859,6 +7154,25 @@
       const lapEl = document.getElementById('pauseLapText');
       if (lapEl) lapEl.textContent = `${raceState.lap}/${raceState.totalLaps}`;
 
+      // v8.7.0 Pause Live Telemetry & Controls Quick-Ref
+      const pTeleEl = document.getElementById('pauseTelemetryStrip');
+      if (pTeleEl) {
+        const compMap = { soft: '🔴S', medium: '🟡M', hard: '⚪H', inter: '🟢I', wet: '🔵W' };
+        const compBadge = compMap[car.tireCompound] || '🔴S';
+        const wearPct = Math.max(0, Math.round(car.tireWear ?? 100));
+        const tempC = Math.round(car.tireTemp ?? 85);
+        const fuelPct = Math.max(0, Math.round(car.fuelLoadPct ?? 100));
+        const ersPct = Math.max(0, Math.round(car.ersBattery ?? 100));
+        const wingPct = Math.max(0, Math.round(car.frontWingHealth ?? 100));
+        const line1 = `🛞 ${compBadge} ${wearPct}% (${tempC}°C) · ⛽ ${fuelPct}% · ⚡ERS ${ersPct}% · 🪽${wingPct}%`;
+        const line2 = currentLang === 'en'
+          ? '⌨️ KEYS: E=ERS · F=DRS · L=Pit Limiter · R=Hotlap(TT) · P=Pause'
+          : (currentLang === 'ja'
+            ? '⌨️ 操作: E=ERS · F=DRS · L=ピット制限 · R=即リスタート(TT) · P=一時停止'
+            : '⌨️ 快捷鍵: E=ERS · F=DRS · L=限速 · R=熱圈重開(計時) · P=暫停');
+        pTeleEl.innerHTML = `<div class="text-emerald-300 truncate">${line1}</div><div class="text-slate-300">${line2}</div>`;
+      }
+
       if (pauseModal) pauseModal.classList.remove('hidden');
     }
 
@@ -7096,6 +7410,8 @@
       car.gravelTimeSec = 0;
       car.weatherCrossoverPit = false;
       car.brokeTrackRecord = false;
+      car.brokeTrackSpeed = false;
+      car.lostLeadInRace = false;
       car.reactionTimeSec = null;
       raceState.lightsOutTimestamp = 0;
       car.pitAutoStep = 0;
@@ -7266,6 +7582,7 @@
       if (code === 'KeyC' || code === 'KeyB') toggleBoxThisLapRequest();
       if (code === 'KeyE' || code === 'ShiftLeft' || code === 'ShiftRight') cycleErsDeploymentMode();
       if (code === 'KeyL') togglePitLimiter();
+      if (code === 'KeyR' && selectedGameMode === 'timetrial' && raceState.status === 'racing') triggerQuickResetOrRestart();
       if (car.inPitAutopilot) {
         const digitMap = { Digit1: 'soft', Digit2: 'medium', Digit3: 'hard', Digit4: 'inter', Digit5: 'wet' };
         const tKey = digitMap[code];
@@ -7733,6 +8050,28 @@
           `<strong class="text-white">${trackName}</strong> · <strong class="text-emerald-400">${modeText}</strong> · <strong class="text-amber-300">${selectedLaps} ${lapUnit}</strong> · <strong class="text-red-400">${carName}</strong>`;
       }
       if (typeof updateCollapsibleDrawerLabels === 'function') updateCollapsibleDrawerLabels();
+      const wgEl = document.getElementById('menuWeatherGuide');
+      if (wgEl) {
+        const rainPct = Math.round(((typeof TRACK_RAIN_PROBS !== 'undefined' && TRACK_RAIN_PROBS[selectedTrackKey]) || 0.2) * 100);
+        const wMode = typeof selectedWeatherMode !== 'undefined' ? selectedWeatherMode : 'sunny';
+        let recZh = '🟡 中性胎 Medium (均衡首選)', recJa = '🟡 ミディアム推奨', recEn = '🟡 Medium (Balanced)';
+        if (wMode === 'rain') {
+          recZh = '🔵 全雨胎 Wet / 🟢 半雨胎 Inter'; recJa = '🔵 ウェット / 🟢 インター推奨'; recEn = '🔵 Wet / 🟢 Inter';
+        } else if (wMode === 'dynamic') {
+          if (rainPct >= 28) {
+            recZh = '🟢 半雨胎 Inter (高降雨風險)'; recJa = '🟢 インター推奨 (高降水確率)'; recEn = '🟢 Inter (High Rain Risk)';
+          } else {
+            recZh = '🟡 中性胎 Medium (留意轉雨窗口)'; recJa = '🟡 ミディアム (天候急変注意)'; recEn = '🟡 Medium (Watch Crossover)';
+          }
+        } else if (selectedLaps <= 3) {
+          recZh = '🔴 軟胎 Soft (短程衝刺極速)'; recJa = '🔴 ソフト (短期決戦向け)'; recEn = '🔴 Soft (Sprint Pace)';
+        }
+        wgEl.textContent = currentLang === 'en'
+          ? `🌦️ TRACK RAIN RISK: ${rainPct}% · 💡 RECOMMENDED TIRE: ${recEn}`
+          : (currentLang === 'ja'
+            ? `🌦️ コース降水確率: ${rainPct}% · 💡 推奨タイヤ: ${recJa}`
+            : `🌦️ 賽道降雨機率: ${rainPct}% · 💡 推薦起跑配方: ${recZh}`);
+      }
     }
 
     function updateCareerUI() {
@@ -7747,6 +8086,52 @@
       if (winsEl) winsEl.textContent = careerData.winsCount;
       const podiumsEl = document.getElementById('careerPodiumsCount');
       if (podiumsEl) podiumsEl.textContent = careerData.podiumsCount;
+
+      // v8.0.0 Career Quick Status Strip (Visible even when Career Hub drawer is collapsed)
+      const quickStripEl = document.getElementById('careerQuickStatusStrip');
+      // v9.0.0 Driver Career Rank & Trophy Tier Pill
+      const rankPillEl = document.getElementById('careerDriverRankPill');
+      if (rankPillEl) {
+        const w = careerData.winsCount || 0;
+        const r = careerData.racesCount || 0;
+        const pod = careerData.podiumsCount || 0;
+        const podRate = r > 0 ? Math.round((pod / r) * 100) : 0;
+        const achDone = Array.isArray(careerData.unlockedAchievements) ? careerData.unlockedAchievements.length : 0;
+        const achTot = typeof ACHIEVEMENTS_CONFIG !== 'undefined' ? ACHIEVEMENTS_CONFIG.length : 166;
+        let tierZh = '🪪 新秀超級駕照 (Rookie)', tierJa = '🪪 ルーキーライセンス', tierEn = '🪪 Rookie Superlicense';
+        if (w >= 30) {
+          tierZh = '👑 傳奇殿堂車神 (Hall of Fame)'; tierJa = '👑 殿堂入りレジェンド'; tierEn = '👑 Hall of Fame Legend';
+        } else if (w >= 15) {
+          tierZh = '🏆 世界冠軍級名將 (World Elite)'; tierJa = '🏆 ワールドエリート'; tierEn = '🏆 World Elite Driver';
+        } else if (w >= 8) {
+          tierZh = '🥇 菁英大獎賽車手 (GP Ace)'; tierJa = '🥇 GP エースドライバー'; tierEn = '🥇 Grand Prix Ace';
+        } else if (w >= 3) {
+          tierZh = '🥈 職業分站車手 (Pro Driver)'; tierJa = '🥈 プロドライバー'; tierEn = '🥈 Pro GP Driver';
+        }
+        const tierTxt = currentLang === 'en' ? tierEn : (currentLang === 'ja' ? tierJa : tierZh);
+        rankPillEl.innerHTML = currentLang === 'en'
+          ? `<span>${tierTxt}</span><span class="text-cyan-300">🎯 Podium: ${podRate}% · 🏅 Trophies: ${achDone}/${achTot}</span>`
+          : (currentLang === 'ja'
+            ? `<span>${tierTxt}</span><span class="text-cyan-300">🎯 表彰台率: ${podRate}% · 🏅 実績: ${achDone}/${achTot}</span>`
+            : `<span>${tierTxt}</span><span class="text-cyan-300">🎯 頒獎台率: ${podRate}% · 🏅 成就: ${achDone}/${achTot}</span>`);
+      }
+
+      if (quickStripEl) {
+        const totalRounds = SEASON_CALENDAR.length || 22;
+        const rIdx = Math.max(0, Math.min(totalRounds - 1, careerData.currentRoundIdx || 0));
+        const roundNum = rIdx + 1;
+        const roundTk = (SEASON_CALENDAR[rIdx] || 'bahrain').toUpperCase();
+        const stEntries = Object.entries(careerData.standings || { player: 0 }).sort((a, b) => b[1] - a[1]);
+        const pIdx = stEntries.findIndex(e => e[0] === 'player');
+        const pRank = pIdx >= 0 ? (pIdx + 1) : 1;
+        const pPts = (careerData.standings && typeof careerData.standings.player === 'number') ? careerData.standings.player : 0;
+        const cashTxt = '$' + (careerData.cash || 0).toLocaleString();
+        quickStripEl.innerHTML = currentLang === 'en'
+          ? `<span>💰 ${cashTxt}</span><span>·</span><span>📍 Rd ${roundNum}/${totalRounds} (${roundTk})</span><span>·</span><span>🏆 Standings P${pRank} (${pPts} pt)</span>`
+          : (currentLang === 'ja'
+            ? `<span>💰 ${cashTxt}</span><span>·</span><span>📍 第 ${roundNum}/${totalRounds} 戦 (${roundTk})</span><span>·</span><span>🏆 順位 P${pRank} (${pPts} pt)</span>`
+            : `<span>💰 ${cashTxt}</span><span>·</span><span>📍 第 ${roundNum}/${totalRounds} 站 (${roundTk})</span><span>·</span><span>🏆 積分榜 P${pRank} (${pPts} 分)</span>`);
+      }
 
       // v2.1.0 Render Career Multi-Season Dynasty & All-Time Legacy Banner
       const dynRankEl = document.getElementById('careerDynastyRankBadge');
@@ -7801,9 +8186,17 @@
       }
       if (slamStripEl) {
         const flagMap = { bahrain: '🇧🇭BAH', jeddah: '🇸🇦JED', melbourne: '🇦🇺MEL', imola: '🇮🇹IMO', monaco: '🇲🇨MON', barcelona: '🇪🇸BAR', baku: '🇦🇿BAK', silverstone: '🇬🇧SIL', redbullring: '🇦🇹RBR', zandvoort: '🇳🇱ZAN', spa: '🇧🇪SPA', monza: '🇮🇹MZA', suzuka: '🇯🇵SUZ', montreal: '🇨🇦CAN', singapore: '🇸🇬SIN', cota: '🇺🇸USA', mexico: '🇲🇽MEX', interlagos: '🇧🇷INT', shanghai: '🇨🇳CHN', lasvegas: '🇺🇸LVG', qatar: '🇶🇦QAT', abudhabi: '🇦🇪ABU' };
-        slamStripEl.innerHTML = SEASON_CALENDAR.map(tk => {
+        const drivenTracks = Array.isArray(careerData.careerTracksDriven) ? careerData.careerTracksDriven : [];
+        const wonCount = SEASON_CALENDAR.filter(tk => wonTracks.includes(tk)).length;
+        const countPill = `<span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/50">🏆 ${wonCount}/${SEASON_CALENDAR.length}</span>`;
+        slamStripEl.innerHTML = countPill + SEASON_CALENDAR.map(tk => {
           const isWon = wonTracks.includes(tk);
-          return `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${isWon ? 'bg-amber-400 text-slate-950 border border-white shadow' : 'bg-slate-900 text-slate-500 border border-slate-800'}">${isWon ? '🏆' : ''}${flagMap[tk] || tk.toUpperCase()}</span>`;
+          const isDriven = drivenTracks.includes(tk);
+          const cls = isWon
+            ? 'bg-amber-400 text-slate-950 border border-white shadow'
+            : (isDriven ? 'bg-sky-950/90 text-sky-300 border border-sky-500/60' : 'bg-slate-900 text-slate-500 border border-slate-800');
+          const icon = isWon ? '🏆' : (isDriven ? '✓' : '');
+          return `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${cls}">${icon}${flagMap[tk] || tk.toUpperCase()}</span>`;
         }).join('');
       }
       const statsOverviewEl = document.getElementById('careerStatsOverviewStrip');
@@ -7815,11 +8208,13 @@
         const podRate = rc > 0 ? Math.round((pc / rc) * 100) : 0;
         const topKmh = careerData.maxSpeedRecordKmh || 0;
         const totPrize = careerData.totalPrizeEarned || 0;
+        const rvWins = careerData.rivalWinsCount || 0;
+        const rvStreak = careerData.rivalStreak || 0;
         statsOverviewEl.innerHTML = currentLang === 'en'
-          ? `<span>📊 STATS: ${rc} Races · 🏆Win ${winRate}% (${wc}) · 🍾Pod ${podRate}% · 🚀Top ${topKmh} km/h · 💰Earned $${totPrize.toLocaleString()}</span>`
+          ? `<span>📊 STATS: ${rc} Races · 🏆Win ${winRate}% (${wc}) · 🍾Pod ${podRate}% · 🚀Top ${topKmh} km/h · 💰Earned $${totPrize.toLocaleString()} · 🔥Rival ${rvWins}W (${rvStreak}Str)</span>`
           : (currentLang === 'ja'
-            ? `<span>📊 通算: ${rc}戦 · 🏆勝率 ${winRate}% (${wc}勝) · 🍾表彰台 ${podRate}% · 🚀最高 ${topKmh} km/h · 💰累計 $${totPrize.toLocaleString()}</span>`
-            : `<span>📊 生涯數據: ${rc} 場 · 🏆勝率 ${winRate}% (${wc}勝) · 🍾頒獎台 ${podRate}% · 🚀極速 ${topKmh} km/h · 💰累計獎金 $${totPrize.toLocaleString()}</span>`);
+            ? `<span>📊 通算: ${rc}戦 · 🏆勝率 ${winRate}% (${wc}勝) · 🍾表彰台 ${podRate}% · 🚀最高 ${topKmh} km/h · 💰累計 $${totPrize.toLocaleString()} · 🔥宿敵 ${rvWins}勝 (${rvStreak}連)</span>`
+            : `<span>📊 生涯數據: ${rc} 場 · 🏆勝率 ${winRate}% (${wc}勝) · 🍾頒獎台 ${podRate}% · 🚀極速 ${topKmh} km/h · 💰累計獎金 $${totPrize.toLocaleString()} · 🔥宿敵 ${rvWins}勝 (${rvStreak}連勝)</span>`);
       }
       const histStripEl = document.getElementById('careerSeasonHistoryStrip');
       const sHist = Array.isArray(careerData.seasonHistory) ? careerData.seasonHistory : [];
@@ -7832,7 +8227,7 @@
           histStripEl.innerHTML = sHist.slice(-5).map(sh => {
             const isChamp = sh.driverRank === 1;
             const pitTag = sh.bestPitSec ? ` 🔧${Number(sh.bestPitSec).toFixed(2)}s` : '';
-            return `<span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold ${isChamp ? 'bg-amber-500/25 text-amber-200 border border-amber-400' : 'bg-slate-800 text-slate-300 border border-slate-700'}">S${sh.season}: ${isChamp ? '👑' : ''}P${sh.driverRank} (${sh.points}pt${pitTag})</span>`;
+            return `<span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold ${isChamp ? 'bg-amber-500/25 text-amber-200 border border-amber-400' : 'bg-slate-800 text-slate-300 border border-slate-700'}">S${sh.season}: ${sh.doubleCrown ? '👑🏆' : (isChamp ? '👑' : '')}P${sh.driverRank} (${sh.points}pt${pitTag})</span>`;
           }).join('');
         }
       }
@@ -8073,6 +8468,29 @@
       const lockedTrackKey = SEASON_CALENDAR[roundIdx] || 'imola';
       const trk = compiledTracks[lockedTrackKey] || compiledTracks.imola;
       const cfg = trk.cfg;
+
+      // v9.2.0 Season Calendar Progress Bar
+      const totalRds = SEASON_CALENDAR.length || 22;
+      const pctDone = Math.round(((roundIdx + 1) / totalRds) * 100);
+      const remRds = Math.max(0, totalRds - (roundIdx + 1));
+      const progTxtEl = document.getElementById('careerRoundProgressText');
+      const progPctEl = document.getElementById('careerRoundProgressPct');
+      const progFillEl = document.getElementById('careerRoundProgressFill');
+      if (progFillEl) progFillEl.style.width = `${pctDone}%`;
+      if (progPctEl) progPctEl.textContent = `${roundIdx + 1} / ${totalRds} (${pctDone}%)`;
+      if (progTxtEl) {
+        if (remRds === 0) {
+          progTxtEl.textContent = currentLang === 'en'
+            ? '🏆 SEASON FINALE! Championship Title Decider'
+            : (currentLang === 'ja' ? '🏆 シーズン最終戦！王者決定ラウンド' : '🏆 賽季最終收官戰！年度總冠軍決戰');
+        } else {
+          progTxtEl.textContent = currentLang === 'en'
+            ? `🏁 SEASON PROGRESS: ${pctDone}% · ${remRds} GPs Remaining`
+            : (currentLang === 'ja'
+              ? `🏁 シーズン進捗: ${pctDone}% · 最終戦まで残り ${remRds} 戦`
+              : `🏁 賽季進度: ${pctDone}% · 距離收官還剩 ${remRds} 站`);
+        }
+      }
 
       const roundBadge = document.getElementById('careerRoundBadge');
       if (roundBadge) {
@@ -8734,6 +9152,41 @@
         if (poleBanner) poleBanner.classList.add('hidden');
       }
 
+      if (selectedGameMode === 'career' && playerGridRank <= 2) {
+        unlockAchievement('front_row_qualifying');
+      }
+      if (selectedGameMode === 'career' && playerGridRank <= 3 && ((raceState.trackWetness || 0) >= 25 || car.tireCompound === 'inter' || car.tireCompound === 'wet')) {
+        unlockAchievement('wet_weather_quali_ace');
+      }
+      const qStratEl = document.getElementById('qualiStrategyHint');
+      if (qStratEl) {
+        if (playerGridRank === 1) {
+          qStratEl.textContent = currentLang === 'en'
+            ? '💡 STRATEGY: P1 Clean Air! Nail the T1 clutch launch & manage soft/medium stint.'
+            : (currentLang === 'ja'
+              ? '💡 戦略: P1 クリーンエア発進！スタート反応を決めて主導権を握ろう。'
+              : '💡 起跑策略: P1 乾淨氣流優勢！穩住 T1 守線並依胎溫掌握進站窗口。');
+        } else if (playerGridRank <= 3) {
+          qStratEl.textContent = currentLang === 'en'
+            ? `💡 STRATEGY: P${playerGridRank} Front Row! Hunt slipstream into T1 or undercut early.`
+            : (currentLang === 'ja'
+              ? `💡 戦略: P${playerGridRank} フロントロー！1コーナーのスリップストリームで首位を狙え。`
+              : `💡 起跑策略: P${playerGridRank} 前排起跑！善用 T1 尾流進攻或搶先 1 圈 Undercut。`);
+        } else if (playerGridRank <= 6) {
+          qStratEl.textContent = currentLang === 'en'
+            ? `💡 STRATEGY: P${playerGridRank} Midfield! Avoid T1 lockups & save ERS for DRS exits.`
+            : (currentLang === 'ja'
+              ? `💡 戦略: P${playerGridRank} 中団発進！T1接触を避けDRS区間でERSを開放しよう。`
+              : `💡 起跑策略: P${playerGridRank} 中游混戰！避開 T1 碰撞並保留 ERS 於 DRS 區超車。`);
+        } else {
+          qStratEl.textContent = currentLang === 'en'
+            ? `💡 STRATEGY: P${playerGridRank} Back Grid! Run long on Hard/Medium & overcut traffic.`
+            : (currentLang === 'ja'
+              ? `💡 戦略: P${playerGridRank} 後方発進！硬めタイヤでロングスティント逆転を狙え。`
+              : `💡 起跑策略: P${playerGridRank} 後排逆襲！可考慮偏硬胎長程節奏 Overcut 突圍。`);
+        }
+      }
+
       document.getElementById('qualiResTitle').textContent = `${active.cfg.name} · 排位賽結果`;
       document.getElementById('qualiPlayerTimeText').textContent = formatTime(playerLapMs);
 
@@ -8771,10 +9224,19 @@
 
       document.getElementById('qualiResultModal').classList.remove('hidden');
     }
-    btnResetCar.addEventListener('click', () => {
+    function triggerQuickResetOrRestart() {
       initAudio();
-      resetCarToStart(true, raceState.isQualifyingSession, raceState.isQualifyingSession ? 0 : playerEarnedGridSlot);
-    });
+      if (selectedGameMode === 'timetrial') {
+        resetCarToStart(false, false, 0);
+        const ttMsg = currentLang === 'en'
+          ? '⚡ HOT-LAP INSTANT RESTART'
+          : (currentLang === 'ja' ? '⚡ ホットラップ即座リスタート' : '⚡ 熱圈極速重開 (Zero Wait)');
+        if (typeof showToast === 'function') showToast(ttMsg, 'Time Trial');
+      } else {
+        resetCarToStart(true, raceState.isQualifyingSession, raceState.isQualifyingSession ? 0 : playerEarnedGridSlot);
+      }
+    }
+    btnResetCar.addEventListener('click', triggerQuickResetOrRestart);
 
     const btnToggleRadio = document.getElementById('btnToggleRadio');
     function updateRadioUI() {
@@ -8819,6 +9281,59 @@
 
     let resultsModalOpenedAt = 0;
 
+    const btnToggleResSt = document.getElementById('btnToggleResStandings');
+      if (btnToggleResSt) {
+        btnToggleResSt.addEventListener('click', () => {
+          const drw = document.getElementById('resCareerFullStandingsDrawer');
+          const arr = document.getElementById('btnToggleResStandingsArrow');
+          if (!drw) return;
+          const willOpen = drw.classList.contains('hidden');
+          drw.classList.toggle('hidden', !willOpen);
+          if (arr) arr.textContent = willOpen ? '▴' : '▾';
+        });
+      }
+    document.querySelectorAll('.trophy-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        trophyFilterMode = btn.getAttribute('data-trophy-filter') || 'all';
+        renderTrophyRoomUI();
+      });
+    });
+    const btnCopyReport = document.getElementById('btnCopyRaceReport');
+    if (btnCopyReport) {
+      btnCopyReport.addEventListener('click', () => {
+        const trackTitle = (document.getElementById('resTitle') || {}).textContent || 'Circuit';
+        const posBadge = (document.getElementById('resBadge') || {}).textContent || 'P1';
+        const totTime = (document.getElementById('resTotalTime') || {}).textContent || '--:--.--';
+        const bestLap = (document.getElementById('resBestLap') || {}).textContent || '--:--.--';
+        const tacBadge = (document.getElementById('resTacticalRatingBadge') || {}).textContent || '';
+        const styleBadge = (document.getElementById('resDrivingStyleBadge') || {}).textContent || '';
+        const debriefTxt = (document.getElementById('resEngineerDebrief') || {}).textContent || '';
+        const reportStr = `🏁 Pixel GP — ${trackTitle}\n${posBadge} | ⏱️ ${totTime} | ⚡ Best: ${bestLap} | 🚀 Top: ${car.maxKmhInRace || 0} km/h\n${tacBadge}\n${styleBadge}\n${debriefTxt}`.trim();
+        const markCopied = () => {
+          btnCopyReport.textContent = currentLang === 'en' ? '✅ Copied!' : (currentLang === 'ja' ? '✅ コピー完了!' : '✅ 已複製戰報!');
+          setTimeout(() => {
+            btnCopyReport.textContent = currentLang === 'en' ? '📋 Copy Report' : (currentLang === 'ja' ? '📋 戦績コピー' : '📋 複製戰報');
+          }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(reportStr).then(markCopied).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = reportStr;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); markCopied(); } catch (e) {}
+            document.body.removeChild(ta);
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = reportStr;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); markCopied(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+    }
     btnResultToMenu.addEventListener('click', () => {
       if (performance.now() - resultsModalOpenedAt < 650) return;
       resultModal.classList.add('hidden');
@@ -8898,6 +9413,10 @@
       document.getElementById('resCarUsed').textContent = `${modeDisplayName} ｜ ${carDisplayName}`;
       const pitPenMs = Math.round((car.pitPenaltySec || 0) * 1000);
       const finalTotalMs = totalMs + pitPenMs;
+      const copyRepBtn = document.getElementById('btnCopyRaceReport');
+      if (copyRepBtn) {
+        copyRepBtn.textContent = currentLang === 'en' ? '📋 Copy Report' : (currentLang === 'ja' ? '📋 戦績コピー' : '📋 複製戰報');
+      }
       document.getElementById('resTotalTime').textContent = pitPenMs > 0
         ? `${formatTime(finalTotalMs)} (+${(car.pitPenaltySec || 0).toFixed(1)}s)`
         : formatTime(finalTotalMs);
@@ -8912,6 +9431,43 @@
       }
       document.getElementById('resBestLap').textContent = formatTime(bestSingleMs);
 
+      // v8.5.0 Time Trial Personal Best & Spec Tag (Strictly isolated from Career funds)
+      const ttPbEl = document.getElementById('resTtPbBadge');
+      if (ttPbEl) {
+        if (selectedGameMode === 'timetrial' && bestSingleMs > 0 && bestSingleMs < 999999) {
+          const TT_KEY = 'pixel_gp_tt_records_v1';
+          let ttMap = {};
+          try { ttMap = JSON.parse(localStorage.getItem(TT_KEY) || '{}') || {}; } catch (e) { ttMap = {}; }
+          const prevRec = ttMap[selectedTrackKey];
+          const isNewPb = !prevRec || !prevRec.bestLapMs || bestSingleMs < prevRec.bestLapMs;
+          const compIconMap = { soft: '🔴S', medium: '🟡M', hard: '⚪H', inter: '🟢I', wet: '🔵W' };
+          const compTag = compIconMap[car.tireCompound] || '🔴S';
+          const carName = (CAR_SPECS[selectedCarKey] && CAR_SPECS[selectedCarKey].shortName) || selectedCarKey;
+          const topKmh = Math.round(car.maxKmhInRace || 0);
+          if (isNewPb) {
+            ttMap[selectedTrackKey] = { bestLapMs: bestSingleMs, carKey: selectedCarKey, tire: car.tireCompound || 'soft', topKmh };
+            try { localStorage.setItem(TT_KEY, JSON.stringify(ttMap)); } catch (e) {}
+            ttPbEl.textContent = currentLang === 'en'
+              ? `⏱️ NEW TT PB! ${formatTime(bestSingleMs)} · ${carName} · ${compTag} · ⚡${topKmh}km/h`
+              : (currentLang === 'ja'
+                ? `⏱️ TT自己ベスト更新! ${formatTime(bestSingleMs)} · ${carName} · ${compTag} · ⚡${topKmh}km/h`
+                : `⏱️ 刷新計時賽 PB! ${formatTime(bestSingleMs)} · ${carName} · ${compTag} · ⚡${topKmh}km/h`);
+          } else {
+            const diffSec = ((bestSingleMs - prevRec.bestLapMs) / 1000).toFixed(2);
+            const recCar = (CAR_SPECS[prevRec.carKey] && CAR_SPECS[prevRec.carKey].shortName) || prevRec.carKey;
+            const recComp = compIconMap[prevRec.tire] || '🔴S';
+            ttPbEl.textContent = currentLang === 'en'
+              ? `⏱️ TT PB: ${formatTime(prevRec.bestLapMs)} (${recCar} · ${recComp}) · Today +${diffSec}s`
+              : (currentLang === 'ja'
+                ? `⏱️ TT自己ベスト: ${formatTime(prevRec.bestLapMs)} (${recCar} · ${recComp}) · 今回 +${diffSec}s`
+                : `⏱️ 計時最佳紀錄: ${formatTime(prevRec.bestLapMs)} (${recCar} · ${recComp}) · 本場 +${diffSec}s`);
+          }
+          ttPbEl.classList.remove('hidden');
+        } else {
+          ttPbEl.classList.add('hidden');
+        }
+      }
+
       // Handle Career Financial Calculation, Championship Points & Season Finale
       if (selectedGameMode === 'career') {
         const prevSorted = Object.keys(careerData.standings || {})
@@ -8924,7 +9480,14 @@
         const bonusPrize = metTarget ? activeTeam.targetBonus : 0;
         const rivalCar = allCars.find(c => !c.isPlayer && c.isRival);
         const rivalPos = rivalCar ? (allCars.indexOf(rivalCar) + 1) : 8;
-        const beatRivalInTop3 = Boolean(rivalCar && playerPos < rivalPos && playerPos <= 3);
+        const beatRivalThisRace = Boolean(rivalCar && playerPos < rivalPos);
+        if (beatRivalThisRace) {
+          careerData.rivalWinsCount = (careerData.rivalWinsCount || 0) + 1;
+          careerData.rivalStreak = (careerData.rivalStreak || 0) + 1;
+        } else if (rivalCar) {
+          careerData.rivalStreak = 0;
+        }
+        const beatRivalInTop3 = Boolean(beatRivalThisRace && playerPos <= 3);
         const rivalBountyPrize = beatRivalInTop3 ? 15000 : 0;
         const sponsorObj = getActiveSponsorObjective();
         let metSponsorObj = false;
@@ -8982,6 +9545,12 @@
         if ((car.maxKmhInRace || 0) > (careerData.maxSpeedRecordKmh || 0)) {
           careerData.maxSpeedRecordKmh = car.maxKmhInRace;
         }
+        if (!careerData.trackSpeedRecords) careerData.trackSpeedRecords = {};
+        const prevTrkSpd = careerData.trackSpeedRecords[selectedTrackKey] || 0;
+        if ((car.maxKmhInRace || 0) > prevTrkSpd) {
+          careerData.trackSpeedRecords[selectedTrackKey] = car.maxKmhInRace;
+          car.brokeTrackSpeed = true;
+        }
         careerData.totalPrizeEarned = (careerData.totalPrizeEarned || 0) + (typeof basePrize === 'number' ? basePrize : 0) + (typeof bonusPrize === 'number' ? bonusPrize : 0);
         if ((car.wingIntegrity !== undefined ? car.wingIntegrity : 100) >= 90) {
           careerData.cleanRacesCount = (careerData.cleanRacesCount || 0) + 1;
@@ -8997,6 +9566,22 @@
         if ((careerData.top5Streak || 0) >= 3) {
           const aStreak3 = unlockAchievement('top5_streak_3');
           if (aStreak3) newlyUnlocked.push(aStreak3);
+        }
+        if ((careerData.racesCount || 0) >= 10) {
+          const aVet10 = unlockAchievement('career_veteran_10');
+          if (aVet10) newlyUnlocked.push(aVet10);
+        }
+        if ((careerData.winsCount || 0) >= 5) {
+          const aWin5 = unlockAchievement('five_wins_club');
+          if (aWin5) newlyUnlocked.push(aWin5);
+        }
+        if ((careerData.podiumsCount || 0) >= 10) {
+          const aPod10 = unlockAchievement('podium_collector_10');
+          if (aPod10) newlyUnlocked.push(aPod10);
+        }
+        if ((careerData.championshipsCount || 0) >= 2) {
+          const aWcd = unlockAchievement('world_championship_double');
+          if (aWcd) newlyUnlocked.push(aWcd);
         }
 
         // v1.9.0 Trigger Mid-Season Headhunting Offer (-40% Contract Discount) when excelling in Tier 3 or Tier 2!
@@ -9036,12 +9621,25 @@
           const constructorDividend = constructorRank === 1 ? 60000 : (constructorRank === 2 ? 35000 : (constructorRank === 3 ? 20000 : 10000));
           totalEarned += (seasonBonus + constructorDividend);
           finaleDesc += ` ｜ 🏭 車隊製造商榜 P${constructorRank} 年度分紅 +$${constructorDividend.toLocaleString()}！`;
+          const isDoubleCrown = Boolean(champRank === 1 && constructorRank === 1);
+          if (constructorRank === 1) {
+            const aConst = unlockAchievement('constructor_champion');
+            if (aConst) newlyUnlocked.push(aConst);
+          }
+          if (isDoubleCrown) {
+            careerData.doubleCrownsCount = (careerData.doubleCrownsCount || 0) + 1;
+            finaleTitle = currentLang === 'en'
+              ? '👑🏆 DOUBLE CROWN WORLD CHAMPIONS!'
+              : (currentLang === 'ja' ? '👑🏆 ダブルクラウン完全制覇！' : '👑🏆 雙冠王傳奇：車手＆車隊雙料總冠軍！');
+            const aDbl = unlockAchievement('double_crown_legend');
+            if (aDbl) newlyUnlocked.push(aDbl);
+          }
           if (finaleBox) {
             finaleBox.classList.remove('hidden');
             document.getElementById('resSeasonFinaleTitle').textContent = finaleTitle;
             document.getElementById('resSeasonFinaleDesc').textContent = finaleDesc;
           }
-          // v2.4.0 Archive completed 9-round season into careerData.seasonHistory
+          // v2.4.0 Archive completed season into careerData.seasonHistory
           if (!Array.isArray(careerData.seasonHistory)) careerData.seasonHistory = [];
           careerData.seasonHistory.push({
             season: careerData.seasonHistory.length + 1,
@@ -9049,7 +9647,8 @@
             driverRank: champRank,
             points: playerSeasonPts,
             constructorRank: constructorRank,
-            bestPitSec: careerData.seasonBestPitSec || null
+            bestPitSec: careerData.seasonBestPitSec || null,
+            doubleCrown: isDoubleCrown
           });
           careerData.seasonBestPitSec = null;
           // Reset season standings for the new season while keeping cash, upgrades & titles
@@ -9121,6 +9720,45 @@
             const top3Str = sortedStandings.slice(0, 3).map((s, i) => `${medals[i]}${nameMap[s.key] || s.key} ${s.pts}pt`).join(' · ');
             const conStr = currentLang === 'en' ? `🏗️Const P${constructorRank}` : (currentLang === 'ja' ? `🏗️コンスト P${constructorRank}` : `🏗️車隊榜 P${constructorRank}`);
             top3El.innerHTML = `<span class="truncate">${top3Str}</span><span class="text-amber-300 font-extrabold shrink-0">${conStr}</span>`;
+            const fullStDrawer = document.getElementById('resCareerFullStandingsDrawer');
+            // v8.1.0 Post-Race Rival R&D Benchmark
+            const rdCompareEl = document.getElementById('resRivalRdCompare');
+            if (rdCompareEl) {
+              const upg = careerData.upgrades || { engine: 0, aero: 0, chassis: 0, steering: 0 };
+              const pAvg = (((upg.engine || 0) + (upg.aero || 0) + (upg.chassis || 0) + (upg.steering || 0)) / 4);
+              const aiTechMap = careerData.aiTeamTech || getDefaultAiTeamTech();
+              const topAiEntry = Object.entries(aiTechMap).sort((a, b) => b[1] - a[1])[0] || ['Silver Arrow', 4.0];
+              const diff = +(pAvg - topAiEntry[1]).toFixed(1);
+              const diffTag = diff >= 0 ? `+${diff.toFixed(1)}` : `${diff.toFixed(1)}`;
+              const perfNote = diff <= -1.0 && playerPos <= 3
+                ? (currentLang === 'en' ? '🔥 Giant-Killer Pace!' : (currentLang === 'ja' ? '🔥 ジャイアントキリング!' : '🔥 以弱勝強神級發揮!'))
+                : (diff >= 0
+                  ? (currentLang === 'en' ? '⚙️ Works Spec Advantage' : (currentLang === 'ja' ? '⚙️ ワークス技術優位' : '⚙️ 廠隊技術領先'))
+                  : (currentLang === 'en' ? '📈 Keep Upgrading R&D' : (currentLang === 'ja' ? '📈 R&D強化推奨' : '📈 建議持續強化 R&D')));
+              rdCompareEl.textContent = currentLang === 'en'
+                ? `🔧 R&D BENCHMARK: Your Avg Lv.${pAvg.toFixed(1)} vs Top Rival (${topAiEntry[0]}) Lv.${Number(topAiEntry[1]).toFixed(1)} (${diffTag}) · ${perfNote}`
+                : (currentLang === 'ja'
+                  ? `🔧 技術比較: 自軍平均 Lv.${pAvg.toFixed(1)} vs 最強陣営 (${topAiEntry[0]}) Lv.${Number(topAiEntry[1]).toFixed(1)} (${diffTag}) · ${perfNote}`
+                  : `🔧 R&D 戰力對比: 我方平均 Lv.${pAvg.toFixed(1)} vs 頂尖勁旅 (${topAiEntry[0]}) Lv.${Number(topAiEntry[1]).toFixed(1)} (${diffTag}) · ${perfNote}`);
+            }
+            const toggleStLabel = document.getElementById('btnToggleResStandingsLabel');
+            if (toggleStLabel) {
+              toggleStLabel.textContent = currentLang === 'en'
+                ? '📊 Full 8-Driver Championship Standings'
+                : (currentLang === 'ja' ? '📊 全8名ドライバーズランキング詳細' : '📊 展開完整 8 車年度積分榜');
+            }
+            if (fullStDrawer) {
+              const leaderPts = sortedStandings.length > 0 ? sortedStandings[0].pts : 0;
+              const colMap = { player: (activeTeam && activeTeam.colorMain) ? activeTeam.colorMain : '#ef4444' };
+              if (typeof AI_ROSTER !== 'undefined' && Array.isArray(AI_ROSTER)) {
+                AI_ROSTER.forEach(r => { colMap[r.key] = r.colorMain || '#94a3b8'; });
+              }
+              fullStDrawer.innerHTML = sortedStandings.map((s, idx) => {
+                const isMe = s.key === 'player';
+                const gapPts = idx === 0 ? 'LEAD' : `-${leaderPts - s.pts}`;
+                return `<div class="flex items-center justify-between px-1.5 py-0.5 rounded ${isMe ? 'bg-amber-500/20 text-amber-200 border border-amber-400/50 font-black' : 'text-slate-300'}"><div class="flex items-center gap-1.5 min-w-0"><span class="w-4 text-center">P${idx + 1}</span><span class="w-2 h-2 rounded-full shrink-0" style="background:${colMap[s.key] || '#94a3b8'}"></span><span class="truncate">${nameMap[s.key] || s.key}</span></div><div class="flex items-center gap-2 shrink-0"><span>${s.pts} pt</span><span class="text-slate-400 w-9 text-right">${gapPts}</span></div></div>`;
+              }).join('');
+            }
           }
         }
         if (btnResultNextGP) btnResultNextGP.classList.remove('hidden');
@@ -9167,6 +9805,30 @@
       const execScore = (car.usedErsOvertake || car.usedDrsInRace ? 6 : 4) + (car.achievedPerfectLaunch || (car.pitStopsCount || 0) >= 1 ? 4 : 3);
       const tacticalScore = Math.min(100, posScore + optScore + wingScore + tireScore + execScore);
       // v5.6.0 Driving Style Telemetry Summary (#resDrivingStyleBadge)
+      // v7.4.0 Post-Race Highlights Summary Pills (#resHighlightsRow)
+      const hlRowEl = document.getElementById('resHighlightsRow');
+      const hlPills = [];
+      if ((car.overtakesCount || 0) >= 2) {
+        hlPills.push(currentLang === 'en' ? `⚔️ ${car.overtakesCount} Overtakes` : (currentLang === 'ja' ? `⚔️ ${car.overtakesCount}台抜き` : `⚔️ 單場超車 ${car.overtakesCount}次`));
+      }
+      if ((car.maxLatGInRace || 0) >= 3.2) {
+        hlPills.push(currentLang === 'en' ? `🧭 Peak ${car.maxLatGInRace.toFixed(1)}G` : (currentLang === 'ja' ? `🧭 最大 ${car.maxLatGInRace.toFixed(1)}G` : `🧭 極限彎心 ${car.maxLatGInRace.toFixed(1)}G`));
+      }
+      if ((car.pitStopsCount || 0) >= 1 && (car.bestPitDurationSec || 99) < 2.20) {
+        hlPills.push(currentLang === 'en' ? `🔧 Pit ${car.bestPitDurationSec.toFixed(2)}s` : (currentLang === 'ja' ? `🔧 最速ピット ${car.bestPitDurationSec.toFixed(2)}s` : `🔧 閃電換胎 ${car.bestPitDurationSec.toFixed(2)}s`));
+      }
+      if (car.reactionTimeSec !== null && car.reactionTimeSec !== undefined && car.reactionTimeSec <= 0.30) {
+        hlPills.push(currentLang === 'en' ? `⚡ Start ${car.reactionTimeSec.toFixed(2)}s` : (currentLang === 'ja' ? `⚡ 反応 ${car.reactionTimeSec.toFixed(2)}s` : `⚡ 閃電起跑 ${car.reactionTimeSec.toFixed(2)}s`));
+      }
+      if ((car.maxKmhInRace || 0) >= 315) {
+        hlPills.push(currentLang === 'en' ? `🚀 Trap ${car.maxKmhInRace} km/h` : (currentLang === 'ja' ? `🚀 最高 ${car.maxKmhInRace} km/h` : `🚀 測速 ${car.maxKmhInRace} km/h`));
+      }
+      car.highlightsCount = hlPills.length;
+      if (hlRowEl) {
+        hlRowEl.innerHTML = hlPills.slice(0, 4).map(txt =>
+          `<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-slate-800/90 text-amber-200 border border-amber-500/40 mono">${txt}</span>`
+        ).join('');
+      }
       const styleBadgeEl = document.getElementById('resDrivingStyleBadge');
       if (styleBadgeEl) {
         let styleTxt;
@@ -9182,6 +9844,20 @@
           styleTxt = currentLang === 'en' ? '⚖️ STYLE: ALL-ROUND RACER' : (currentLang === 'ja' ? '⚖️ 走り: オールラウンダー' : '⚖️ 駕駛風格: 全能均衡車手');
         }
         styleBadgeEl.textContent = styleTxt;
+      }
+      // v8.9.0 5-Dimension Tactical Score Breakdown Pill
+      const tacBreakEl = document.getElementById('resTacticalBreakdown');
+      if (tacBreakEl) {
+        if (selectedGameMode === 'timetrial') {
+          tacBreakEl.classList.add('hidden');
+        } else {
+          tacBreakEl.classList.remove('hidden');
+          tacBreakEl.textContent = currentLang === 'en'
+            ? `📊 BREAKDOWN: Pos ${posScore}/45 · Pace ${optScore}/20 · Wing ${wingScore}/15 · Tire ${tireScore}/10 · Exec ${execScore}/10`
+            : (currentLang === 'ja'
+              ? `📊 内訳: 順位 ${posScore}/45 · 最適周 ${optScore}/20 · 車体 ${wingScore}/15 · タイヤ ${tireScore}/10 · 戦略 ${execScore}/10`
+              : `📊 評分細項: 名次 ${posScore}/45 · 單圈 ${optScore}/20 · 車損 ${wingScore}/15 · 胎控 ${tireScore}/10 · 戰術 ${execScore}/10`);
+        }
       }
       const tacBadgeEl = document.getElementById('resTacticalRatingBadge');
       let tacticalGrade = 'B';
@@ -9848,6 +10524,223 @@
           const aSweep = unlockAchievement('sector_sweep_king');
           if (aSweep) newlyUnlocked.push(aSweep);
         }
+        if (playerPos === 1 && (car.gridStartPos || 8) === 1 && !car.lostLeadInRace && (car.pitPenaltySec || 0) === 0) {
+          const aW2W = unlockAchievement('wire_to_wire_leader');
+          if (aW2W) newlyUnlocked.push(aW2W);
+        }
+        if (playerPos <= 3 && (car.pitStopsCount || 0) >= 1 && ((car.gridStartPos || 8) - playerPos) >= 3) {
+          const aUcut = unlockAchievement('undercut_king');
+          if (aUcut) newlyUnlocked.push(aUcut);
+        }
+        if (playerPos <= 5 && (car.wingIntegrity !== undefined ? car.wingIntegrity : 100) >= 100 && (car.pitPenaltySec || 0) === 0) {
+          const aHaz = unlockAchievement('hazard_avoider');
+          if (aHaz) newlyUnlocked.push(aHaz);
+        }
+        if (playerPos === 1 && (car.wingIntegrity !== undefined ? car.wingIntegrity : 100) >= 96 && (car.pitPenaltySec || 0) === 0 && (car.overtakesCount || 0) >= 1) {
+          const aCleanPro = unlockAchievement('clean_sweep_season_pro');
+          if (aCleanPro) newlyUnlocked.push(aCleanPro);
+        }
+        if (playerPos <= 5 && (car.pitPenaltySec || 0) === 0 && (car.lockupSec || 0) < 0.3 && (car.gravelTimeSec || 0) === 0 && (car.optTempPct || 0) >= 75) {
+          const aEngFav = unlockAchievement('engineer_favorite');
+          if (aEngFav) newlyUnlocked.push(aEngFav);
+        }
+        if ((careerData.racesCount || 0) >= 25) {
+          const aRace25 = unlockAchievement('centurion_25_races');
+          if (aRace25) newlyUnlocked.push(aRace25);
+        }
+        if ((careerData.rivalStreak || 0) >= 3) {
+          const aRiv3 = unlockAchievement('rival_nemesis_3');
+          if (aRiv3) newlyUnlocked.push(aRiv3);
+        }
+        if ((careerData.rivalWinsCount || 0) >= 10) {
+          const aRiv10 = unlockAchievement('rival_destroyer_10');
+          if (aRiv10) newlyUnlocked.push(aRiv10);
+        }
+        if (playerSeasonPts >= 100) {
+          const aPts100 = unlockAchievement('points_century');
+          if (aPts100) newlyUnlocked.push(aPts100);
+        }
+        if (playerSeasonPts >= 200) {
+          const aPts200 = unlockAchievement('points_double_century');
+          if (aPts200) newlyUnlocked.push(aPts200);
+        }
+        if (playerPos <= 5 && (car.maxKmhInRace || 0) >= 335) {
+          const aSpd335 = unlockAchievement('speed_trap_335');
+          if (aSpd335) newlyUnlocked.push(aSpd335);
+        }
+        if (playerPos <= 3 && car.brokeTrackSpeed && (car.slipstreamTimeSec || 0) >= 3.0) {
+          const aSlipSpd = unlockAchievement('slipstream_speed_king');
+          if (aSlipSpd) newlyUnlocked.push(aSlipSpd);
+        }
+        if (playerPos <= 5 && (car.overtakesCount || 0) >= 6) {
+          const aOvt6 = unlockAchievement('overtake_maniac_6');
+          if (aOvt6) newlyUnlocked.push(aOvt6);
+        }
+        if (playerPos <= 3 && (car.highlightsCount || 0) >= 3) {
+          const aHl3 = unlockAchievement('highlight_reel_driver');
+          if (aHl3) newlyUnlocked.push(aHl3);
+        }
+        if (playerPos === 1 && (car.gridStartPos || 8) <= 2 && (car.pitPenaltySec || 0) === 0) {
+          const aFront = unlockAchievement('front_row_lockout');
+          if (aFront) newlyUnlocked.push(aFront);
+        }
+        if (playerPos === 1 && car.achievedPerfectLaunch && ((car.overtakesCount || 0) >= 2 || !car.lostLeadInRace)) {
+          const aPerfS = unlockAchievement('perfect_launch_streak');
+          if (aPerfS) newlyUnlocked.push(aPerfS);
+        }
+        if (hofCountNow >= 10) {
+          const aHof10 = unlockAchievement('hall_of_fame_10');
+          if (aHof10) newlyUnlocked.push(aHof10);
+        }
+        if (playerPos === 1 && (car.gridStartPos || 8) === 1 && raceState.bestLapMs && raceState.bestLapMs <= (active.bestLapMs || 9999999)) {
+          const aPoleFl = unlockAchievement('pole_and_fastest_lap');
+          if (aPoleFl) newlyUnlocked.push(aPoleFl);
+        }
+        const uniqueWonCnt = Array.isArray(careerData.careerTracksWon) ? careerData.careerTracksWon.length : 0;
+        if (uniqueWonCnt >= 10) {
+          const aConq10 = unlockAchievement('circuit_conqueror_10');
+          if (aConq10) newlyUnlocked.push(aConq10);
+        }
+        if (playerPos === 1 && (car.pitPenaltySec || 0) === 0 && (car.pitStopsCount || 0) >= 1 && tacticalScore >= 90) {
+          const aLeg140 = unlockAchievement('grand_prix_140_legend');
+          if (aLeg140) newlyUnlocked.push(aLeg140);
+        }
+        const totalUnlNow = Array.isArray(careerData.unlockedAchievements) ? careerData.unlockedAchievements.length : 0;
+        if (totalUnlNow >= 25) {
+          const aT25 = unlockAchievement('trophy_collector_25');
+          if (aT25) newlyUnlocked.push(aT25);
+        }
+        if (totalUnlNow >= 50) {
+          const aT50 = unlockAchievement('trophy_collector_50');
+          if (aT50) newlyUnlocked.push(aT50);
+        }
+        if (playerPos === 1 && ((weatherState.trackWetness || 0) >= 30 || car.tireCompound === 'inter' || car.tireCompound === 'wet')) {
+          const aWetWin = unlockAchievement('wet_race_winner');
+          if (aWetWin) newlyUnlocked.push(aWetWin);
+        }
+        if (playerPos === 1 && tacticalGrade === 'S+') {
+          const aSPlus = unlockAchievement('tactical_s_plus_master');
+          if (aSPlus) newlyUnlocked.push(aSPlus);
+        }
+        if (playerPos === 1 && (car.gridStartPos || 8) === 1 && !car.lostLeadInRace && raceState.bestLapMs && raceState.bestLapMs <= (active.bestLapMs || 9999999)) {
+          const aGSlam = unlockAchievement('grand_slam_weekend');
+          if (aGSlam) newlyUnlocked.push(aGSlam);
+        }
+        if (playerPos === 1 && (car.pitStopsCount || 0) >= 1 && (car.bestPitDurationSec || 99) < 2.20 && (car.pitPenaltySec || 0) === 0) {
+          const aCleanPit = unlockAchievement('clean_pit_champion');
+          if (aCleanPit) newlyUnlocked.push(aCleanPit);
+        }
+        const upgChk = careerData.upgrades || { engine: 0, aero: 0, chassis: 0, steering: 0 };
+        const pAvgChk = ((upgChk.engine || 0) + (upgChk.aero || 0) + (upgChk.chassis || 0) + (upgChk.steering || 0)) / 4;
+        const maxAiChk = Math.max(...Object.values(careerData.aiTeamTech || getDefaultAiTeamTech()));
+        if (playerPos === 1 && (maxAiChk - pAvgChk) >= 1.0) {
+          const aUnderdog = unlockAchievement('underdog_giant_killer');
+          if (aUnderdog) newlyUnlocked.push(aUnderdog);
+        }
+        if (playerPos === 1 && (upgChk.engine || 0) >= 5 && (upgChk.aero || 0) >= 5 && (upgChk.chassis || 0) >= 5 && (upgChk.steering || 0) >= 5) {
+          const aWorks = unlockAchievement('rd_parity_victor');
+          if (aWorks) newlyUnlocked.push(aWorks);
+        }
+        if (playerPos === 1 && TRACK_CATEGORY_MAP && Array.isArray(TRACK_CATEGORY_MAP.street_night) && TRACK_CATEGORY_MAP.street_night.includes(selectedTrackKey)) {
+          const aStreet = unlockAchievement('street_circuit_ace');
+          if (aStreet) newlyUnlocked.push(aStreet);
+        }
+        if ((careerData.winsCount || 0) >= 10) {
+          const aTenW = unlockAchievement('sesquicentennial_legend');
+          if (aTenW) newlyUnlocked.push(aTenW);
+        }
+        if (playerPos === 1 && TRACK_CATEGORY_MAP && Array.isArray(TRACK_CATEGORY_MAP.high_speed) && TRACK_CATEGORY_MAP.high_speed.includes(selectedTrackKey)) {
+          const aHighSpd = unlockAchievement('high_speed_specialist');
+          if (aHighSpd) newlyUnlocked.push(aHighSpd);
+        }
+        if (playerPos === 1 && TRACK_CATEGORY_MAP && Array.isArray(TRACK_CATEGORY_MAP.technical) && TRACK_CATEGORY_MAP.technical.includes(selectedTrackKey)) {
+          const aTech = unlockAchievement('technical_apex_master');
+          if (aTech) newlyUnlocked.push(aTech);
+        }
+        if ((car.gridStartPos || 8) <= 2) {
+          const aFrontQ = unlockAchievement('front_row_qualifying');
+          if (aFrontQ) newlyUnlocked.push(aFrontQ);
+        }
+        if ((car.gridStartPos || 8) === 8 && playerPos <= 3) {
+          const aLastPod = unlockAchievement('last_to_podium_charge');
+          if (aLastPod) newlyUnlocked.push(aLastPod);
+        }
+        if (playerPos === 1 && (car.dirtyAirSec || 0) < 2.0) {
+          const aCleanAir = unlockAchievement('clean_air_dominator');
+          if (aCleanAir) newlyUnlocked.push(aCleanAir);
+        }
+        if (playerPos <= 3 && (car.lockupSec || 0) < 0.05) {
+          const aNoLock = unlockAchievement('zero_lockup_master');
+          if (aNoLock) newlyUnlocked.push(aNoLock);
+        }
+        if (playerPos === 1 && (raceState.totalLaps || 3) >= 3 && (car.fuelLoadPct || 0) >= 8.0) {
+          const aFuelSave = unlockAchievement('fuel_saver_victor');
+          if (aFuelSave) newlyUnlocked.push(aFuelSave);
+        }
+        if (playerPos <= 3 && (raceState.totalLaps || 3) >= 3 && (car.lapConsistencyPct || 0) >= 98) {
+          const aCons98 = unlockAchievement('consistency_98_ace');
+          if (aCons98) newlyUnlocked.push(aCons98);
+        }
+        if ((careerData.racesCount || 0) >= 60) {
+          const aVet60 = unlockAchievement('apex_century_60');
+          if (aVet60) newlyUnlocked.push(aVet60);
+        }
+        if (playerPos === 1 && (raceState.totalLaps || 3) >= 3 && (car.pitStopsCount || 0) >= 1 && (car.bestPitDurationSec || 99) < 2.40 && (car.tireWear ?? 0) >= 55) {
+          const aUnder = unlockAchievement('undercut_pioneer');
+          if (aUnder) newlyUnlocked.push(aUnder);
+        }
+        if (playerPos === 1 && selectedWeatherMode === 'dynamic' && (car.pitStopsCount || 0) >= 1) {
+          const aCross = unlockAchievement('dry_to_wet_survivor');
+          if (aCross) newlyUnlocked.push(aCross);
+        }
+        if (tacticalScore >= 95) {
+          const aTac95 = unlockAchievement('tactical_95_elite');
+          if (aTac95) newlyUnlocked.push(aTac95);
+        }
+        if (playerPos <= 3 && wingScore >= 15 && tireScore >= 10) {
+          const aZeroDmg = unlockAchievement('corner_apex_sniper');
+          if (aZeroDmg) newlyUnlocked.push(aZeroDmg);
+        }
+        if (playerPos <= 3 && selectedWeatherMode === 'rain') {
+          const aRainPod = unlockAchievement('all_weather_podium');
+          if (aRainPod) newlyUnlocked.push(aRainPod);
+        }
+        if (playerPos === 1 && (raceState.totalLaps || 3) >= 5 && (car.pitStopsCount || 0) >= 2) {
+          const aTwoStop = unlockAchievement('two_stop_strategist');
+          if (aTwoStop) newlyUnlocked.push(aTwoStop);
+        }
+        if (playerPos === 1 && selectedCarSetup === 'wet_setup' && (selectedWeatherMode === 'rain' || selectedWeatherMode === 'dynamic')) {
+          const aWetSet = unlockAchievement('wet_setup_master');
+          if (aWetSet) newlyUnlocked.push(aWetSet);
+        }
+        if (playerPos === 1 && selectedCarSetup === 'low_drag' && (car.maxKmhInRace || 0) >= 320) {
+          const aLowDrag = unlockAchievement('highspeed_setup_ace');
+          if (aLowDrag) newlyUnlocked.push(aLowDrag);
+        }
+        if (playerPos === 1 && selectedCarSetup === 'high_downforce' && TRACK_CATEGORY_MAP && Array.isArray(TRACK_CATEGORY_MAP.technical) && TRACK_CATEGORY_MAP.technical.includes(selectedTrackKey)) {
+          const aHighDf = unlockAchievement('high_downforce_king');
+          if (aHighDf) newlyUnlocked.push(aHighDf);
+        }
+        if ((careerData.podiumsCount || 0) >= 30) {
+          const aPod30 = unlockAchievement('career_30_podiums_elite');
+          if (aPod30) newlyUnlocked.push(aPod30);
+        }
+        if (playerPos === 1 && (car.drsTimeSec || 0) >= 3.0 && (car.ersDeployTimeSec || 0) >= 3.0) {
+          const aDual = unlockAchievement('drs_ers_double_threat');
+          if (aDual) newlyUnlocked.push(aDual);
+        }
+        if (playerPos === 1 && (car.grassTimeSec || 0) < 0.5 && (car.pitPenaltySec || 0) === 0) {
+          const aPurist = unlockAchievement('clean_lap_sprint_king');
+          if (aPurist) newlyUnlocked.push(aPurist);
+        }
+        if (playerPos === 1 && (car.lockupSec || 0) < 0.15 && TRACK_CATEGORY_MAP && ((TRACK_CATEGORY_MAP.technical || []).includes(selectedTrackKey) || (TRACK_CATEGORY_MAP.street_night || []).includes(selectedTrackKey))) {
+          const aTrail = unlockAchievement('braking_trail_pro');
+          if (aTrail) newlyUnlocked.push(aTrail);
+        }
+        if (playerPos <= 3 && car.achievedPerfectLaunch && (car.frontWingHealth ?? 100) >= 100) {
+          const aCleanL = unlockAchievement('first_lap_clean_launch');
+          if (aCleanL) newlyUnlocked.push(aCleanL);
+        }
         if (car.usedDrsInRace) {
           const a4 = unlockAchievement('drs_hunter');
           if (a4) newlyUnlocked.push(a4);
@@ -10037,6 +10930,48 @@
         const optTempTag = ` · 🌡️OPT ${optTempPct}% · ⛽${Math.round(car.fuelLoadPct !== undefined ? car.fuelLoadPct : 12)}% · 🧭${(car.maxLatGInRace || 0).toFixed(1)}G${reactTag}${dirtyTag}`;
         const penTag = (car.pitPenaltySec || 0) > 0 ? ` · ⚠️+${car.pitPenaltySec.toFixed(1)}s PEN` : '';
         setupBadgeEl.textContent = `${sMap[selectedCarSetup] || sMap.balanced} · ${consTag}${optTempTag}${pitAwardTag}${vscTag}${penTag}`;
+        const debriefEl = document.getElementById('resEngineerDebrief');
+        if (debriefEl) {
+          let debMsg;
+          if ((car.pitPenaltySec || 0) > 0) {
+            debMsg = currentLang === 'en'
+              ? `📻 ENGINEER DEBRIEF: +${car.pitPenaltySec.toFixed(1)}s penalty hurt our race — toggle Pit Limiter (L) & respect VSC Delta.`
+              : (currentLang === 'ja'
+                ? `📻 エンジニア総括: +${car.pitPenaltySec.toFixed(1)}sの罰則が痛手。Lキーのピット制限とVSCデルタ厳守を！`
+                : `📻 工程師復盤: 本場累計 +${car.pitPenaltySec.toFixed(1)}s 罰時影響完賽名次，建議進站前開啟限速器 (L) 並嚴守 VSC 減速！`);
+          } else if ((car.gravelTimeSec || 0) >= 0.5 || (car.lockupSec || 0) >= 1.2) {
+            debMsg = currentLang === 'en'
+              ? '📻 ENGINEER DEBRIEF: Heavy lockups or gravel excursions detected — brake straight before turning in.'
+              : (currentLang === 'ja'
+                ? `📻 エンジニア総括: ロックアップ(${(car.lockupSec||0).toFixed(1)}s)またはグラベル突入あり。直線で減速完了を！`
+                : `📻 工程師復盤: 偵測到重煞鎖死 (${(car.lockupSec||0).toFixed(1)}s) 或衝入砂石，建議直線完成重煞再循跡入彎！`);
+          } else if ((car.optTempPct || 100) < 65 || (car.tireWear || 100) < 22) {
+            debMsg = currentLang === 'en'
+              ? '📻 ENGINEER DEBRIEF: Tires dropped out of optimal window/cliff — consider an earlier pit stop or harder compound.'
+              : (currentLang === 'ja'
+                ? '📻 エンジニア総括: タイヤが最適温度窓外または摩耗限界。早めのピットか硬めコンパウンドを検討！'
+                : '📻 工程師復盤: 輪胎偏離黃金溫度窗或磨耗見底，建議提前進站或改用較耐久配方！');
+          } else if ((car.dirtyAirSec || 0) >= 6.0) {
+            debMsg = currentLang === 'en'
+              ? `📻 ENGINEER DEBRIEF: ${(car.dirtyAirSec||0).toFixed(1)}s spent in Dirty Air — offset your corner line for clean air.`
+              : (currentLang === 'ja'
+                ? `📻 エンジニア総括: ダーティエア走行${(car.dirtyAirSec||0).toFixed(1)}s。コーナー進入ラインをずらしクリーンエア確保を！`
+                : `📻 工程師復盤: 彎中亂流暴露達 ${(car.dirtyAirSec||0).toFixed(1)}s，建議彎前錯開前車走線尋找乾淨氣流超車！`);
+          } else if (playerPos === 1) {
+            debMsg = currentLang === 'en'
+              ? '📻 ENGINEER DEBRIEF: Textbook P1 execution — zero penalties, sharp thermal control, and clinical pace!'
+              : (currentLang === 'ja'
+                ? '📻 エンジニア総括: 教科書通りの完璧なP1優勝！罰則ゼロ・完璧な温度管理とペースでした！'
+                : '📻 工程師復盤: 教科書級的 P1 完美執行！零罰時、極佳的胎溫控管與頂尖單圈節奏！');
+          } else {
+            debMsg = currentLang === 'en'
+              ? '📻 ENGINEER DEBRIEF: Clean, disciplined drive — keep pushing ERS overtake windows on DRS straights.'
+              : (currentLang === 'ja'
+                ? '📻 エンジニア総括: クリーンで安定した走行でした。DRS区間でのERSオーバーテイク活用で更なる上位へ！'
+                : '📻 工程師復盤: 穩健乾淨的完賽表現！善用 DRS 直道搭配 ERS 超車模式可進一步搶攻名次！');
+          }
+          debriefEl.textContent = debMsg;
+        }
       }
       if (stintListEl) {
         const hist = (Array.isArray(raceState.lapTelemetryHistory) && raceState.lapTelemetryHistory.length > 0)
@@ -10468,6 +11403,26 @@
     // =========================================================================
     let lastGhostSampleTime = 0;
 
+    function drawGhostCarHologram(nowMs) {
+      ctx.save();
+      const pulseAlpha = 0.42 + 0.14 * Math.sin((nowMs || performance.now()) * 0.008);
+      ctx.globalAlpha = pulseAlpha;
+      ctx.fillStyle = 'rgba(34, 211, 238, 0.25)';
+      ctx.beginPath();
+      ctx.arc(ghostCarState.x, ghostCarState.y, 19, 0, Math.PI * 2);
+      ctx.fill();
+      drawPixelCar(ghostCarState.x, ghostCarState.y, ghostCarState.angle, '#22d3ee', '#ffffff', '#0891b2', ghostCarState.isDrifting, false, false);
+      ctx.globalAlpha = Math.min(0.92, pulseAlpha + 0.30);
+      ctx.font = 'bold 9px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillStyle = 'rgba(8, 51, 68, 0.85)';
+      ctx.fillRect(Math.round(ghostCarState.x - 22), Math.round(ghostCarState.y - 29), 44, 11);
+      ctx.fillStyle = '#67e8f9';
+      ctx.fillText('GHOST', Math.round(ghostCarState.x), Math.round(ghostCarState.y - 19));
+      ctx.restore();
+    }
+
     function updateGhostCar(curTime) {
       const active = getActiveTrack();
       const bestGhost = active.ghostData;
@@ -10552,16 +11507,33 @@
         const rpmZoneEl = document.getElementById('startRpmZoneBadge');
         if (rpmBarEl) rpmBarEl.style.width = `${Math.max(5, Math.min(100, rpmNow))}%`;
         if (rpmLblEl) rpmLblEl.textContent = `🚀 LAUNCH RPM: ${rpmNow}%`;
+        if (rpmLblEl) {
+          rpmLblEl.textContent = currentLang === 'en'
+            ? `🚀 LAUNCH RPM: ${rpmNow}%`
+            : (currentLang === 'ja' ? `🚀 発進回転数: ${rpmNow}%` : `🚀 起跑轉速: ${rpmNow}%`);
+        }
         if (rpmZoneEl) {
+          const stageGlow = (raceState.countdownStage >= 3) ? ' animate-pulse' : '';
           if (rpmNow >= 76 && rpmNow <= 94) {
-            rpmZoneEl.textContent = '🟢 PERFECT ZONE (76-94%)';
-            rpmZoneEl.className = 'px-1.5 py-0.2 rounded bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 font-black';
+            rpmZoneEl.textContent = currentLang === 'en'
+              ? '🟢 PERFECT ZONE (+14%)'
+              : (currentLang === 'ja' ? '🟢 最適ゾーン (+14%)' : '🟢 完美甜區 (+14%)');
+            rpmZoneEl.className = `px-1.5 py-0.2 rounded bg-emerald-500/25 text-emerald-300 border border-emerald-400/70 font-black${stageGlow}`;
           } else if (rpmNow > 94) {
-            rpmZoneEl.textContent = '🔥 WHEELSPIN (>94%)';
-            rpmZoneEl.className = 'px-1.5 py-0.2 rounded bg-red-500/25 text-red-300 border border-red-400/50 font-bold';
+            rpmZoneEl.textContent = currentLang === 'en'
+              ? '🔥 OVER-REV (+6%)'
+              : (currentLang === 'ja' ? '🔥 過回転 (+6%)' : '🔥 轉速過高 (+6%)');
+            rpmZoneEl.className = 'px-1.5 py-0.2 rounded bg-amber-500/25 text-amber-300 border border-amber-400/50 font-black';
+          } else if (rpmNow >= 62) {
+            rpmZoneEl.textContent = currentLang === 'en'
+              ? '⚡ GOOD LAUNCH (+6%)'
+              : (currentLang === 'ja' ? '⚡ 良好発進 (+6%)' : '⚡ 良好起步 (+6%)');
+            rpmZoneEl.className = 'px-1.5 py-0.2 rounded bg-sky-500/25 text-sky-300 border border-sky-400/50 font-black';
           } else {
-            rpmZoneEl.textContent = '🟡 LOW REV (<76%)';
-            rpmZoneEl.className = 'px-1.5 py-0.2 rounded bg-amber-500/25 text-amber-300 border border-amber-400/50 font-bold';
+            rpmZoneEl.textContent = currentLang === 'en'
+              ? '⚠️ LOW RPM'
+              : (currentLang === 'ja' ? '⚠️ 低回転' : '⚠️ 轉速偏低');
+            rpmZoneEl.className = 'px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700 font-bold';
           }
         }
 
@@ -11429,8 +12401,10 @@
         if (radarBanner && radarText) {
           let closestAttacker = null;
           let sideBySideDueler = null;
+          let slowCarAhead = null;
           let minBackDist = 165;
           let minSideDist = 86;
+          let minSlowAheadDist = 340;
           const pPos = (car.closestSplineIdx || 0) + (car.splineFrac || 0);
           const pPt = trackSpline[car.closestSplineIdx || 0] || curTrackPt;
           const pLat = (car.x - pPt.x) * pPt.nx + (car.y - pPt.y) * pPt.ny;
@@ -11439,6 +12413,14 @@
             if (ai.inPitLane || ai.finished) continue;
             const aPos = (ai.closestSplineIdx || 0) + (ai.splineFrac || 0);
             const stepsBehind = (pPos - aPos + N) % N;
+            const stepsAheadSlow = (aPos - pPos + N) % N;
+            if (absSpeed > 380 && stepsAheadSlow > 0.2 && stepsAheadSlow < 14 && ai.speed < absSpeed * 0.68) {
+              const dSlow = Math.hypot(ai.x - car.x, ai.y - car.y);
+              if (dSlow < minSlowAheadDist) {
+                minSlowAheadDist = dSlow;
+                slowCarAhead = { ai, dPx: dSlow };
+              }
+            }
             const stepsAhead = (aPos - pPos + N) % N;
             const dPx = Math.hypot(ai.x - car.x, ai.y - car.y);
             const aLat = (ai.x - pPt.x) * pPt.nx + (ai.y - pPt.y) * pPt.ny;
@@ -11466,10 +12448,53 @@
             radarText.textContent = `⚔️ ${sideBySideDueler.ai.isRival ? '🔥' : ''}${sideBySideDueler.ai.name} (${sideBySideDueler.sDir})`;
           } else if (closestAttacker && !car.inPitAutopilot && !vscState.active) {
             radarBanner.classList.remove('hidden');
-            radarBanner.className = 'pointer-events-none px-2.5 py-0.5 rounded-lg bg-slate-950/90 text-rose-200 border border-rose-500/80 shadow-lg flex items-center gap-1.5 mono font-extrabold text-[9px] sm:text-[11px] whitespace-nowrap';
+            radarBanner.className = closestAttacker.ai.isRival
+              ? 'pointer-events-none px-2.5 py-0.5 rounded-lg bg-rose-950/95 text-amber-200 border-2 border-amber-400 shadow-lg flex items-center gap-1.5 mono font-extrabold text-[9px] sm:text-[11px] whitespace-nowrap animate-pulse'
+              : 'pointer-events-none px-2.5 py-0.5 rounded-lg bg-slate-950/90 text-rose-200 border border-rose-500/80 shadow-lg flex items-center gap-1.5 mono font-extrabold text-[9px] sm:text-[11px] whitespace-nowrap';
             radarText.textContent = `🪞 ${closestAttacker.ai.isRival ? '🔥' : ''}${closestAttacker.ai.name} (-${closestAttacker.gapSec.toFixed(2)}s · ${closestAttacker.sideStr})`;
+          } else if (slowCarAhead && !car.inPitAutopilot && !vscState.active) {
+            radarBanner.classList.remove('hidden');
+            radarBanner.className = 'pointer-events-none px-2.5 py-0.5 rounded-lg bg-yellow-950/95 text-yellow-200 border border-yellow-400 shadow-lg flex items-center gap-1.5 mono font-extrabold text-[9px] sm:text-[11px] whitespace-nowrap animate-pulse';
+            radarText.textContent = currentLang === 'en'
+              ? `⚠️ SLOW CAR AHEAD: ${slowCarAhead.ai.name} (${Math.round(slowCarAhead.dPx)}px)`
+              : (currentLang === 'ja'
+                ? `⚠️ 前方スローカー注意: ${slowCarAhead.ai.name} (${Math.round(slowCarAhead.dPx)}px)`
+                : `⚠️ 前方慢車注意: ${slowCarAhead.ai.name} (${Math.round(slowCarAhead.dPx)}px)`);
           } else {
-            radarBanner.classList.add('hidden');
+            // v9.4.0 Corner Approach Braking Zone Cue
+            const ptNow = trackSpline[car.closestSplineIdx || 0];
+            const pt1 = trackSpline[((car.closestSplineIdx || 0) + 12) % N];
+            const pt2 = trackSpline[((car.closestSplineIdx || 0) + 22) % N];
+            const spdKmhNow = Math.round(Math.hypot(car.vx || 0, car.vy || 0) * 0.45);
+            const sharpDot = (ptNow && pt1 && pt2)
+              ? Math.min(ptNow.tx * pt1.tx + ptNow.ty * pt1.ty, ptNow.tx * pt2.tx + ptNow.ty * pt2.ty)
+              : 1;
+            if (sharpDot < 0.72 && spdKmhNow >= 185 && !car.inPitAutopilot && raceState.status === 'racing') {
+              radarBanner.classList.remove('hidden');
+              radarBanner.className = 'pointer-events-none px-2.5 py-0.5 rounded-lg bg-slate-950/90 text-orange-200 border border-orange-400/90 shadow-lg flex items-center gap-1.5 mono font-extrabold text-[9px] sm:text-[11px] whitespace-nowrap animate-pulse';
+              radarText.textContent = currentLang === 'en'
+                ? '🛑 BRAKING ZONE AHEAD!'
+                : (currentLang === 'ja' ? '🛑 コーナー減速ポイント!' : '🛑 前方急彎煞車點!');
+            } else {
+              radarBanner.classList.add('hidden');
+            }
+          }
+        }
+        // v9.4.0 First-Lap 6.5s Quick Control Hint
+        const lapTipEl = document.getElementById('hudFirstLapTip');
+        if (lapTipEl) {
+          if (raceState.status === 'racing' && raceState.lap === 1 && (raceState.totalTimeMs || 0) < 6500) {
+            const isMob = ('ontouchstart' in window) || window.innerWidth < 768;
+            lapTipEl.textContent = isMob
+              ? (currentLang === 'en'
+                ? '📱 Auto-Gas ON · Tap/Swipe to Steer · Top-Right Strategy Drawer'
+                : (currentLang === 'ja' ? '📱 自動加速中 · タップ/スワイプ操舵 · 右上戦略ドロワー' : '📱 自動加速中 · 左右點擊/滑動轉向 · 右上角切換策略'))
+              : (currentLang === 'en'
+                ? '⌨️ Arrows/WASD Drive · E=ERS · F=DRS · L=Pit Limiter · P=Pause'
+                : (currentLang === 'ja' ? '⌨️ 矢印キー操作 · E=ERS · F=DRS · L=ピット制限 · P=一時停止' : '⌨️ 方向鍵操駕 · E=ERS · F=DRS · L=進站限速 · P=暫停'));
+            lapTipEl.classList.remove('hidden');
+          } else {
+            lapTipEl.classList.add('hidden');
           }
         }
       }
@@ -11632,6 +12657,7 @@
             ? ((CAREER_TEAMS[careerData.teamId] || CAREER_TEAMS.tier3_stealth).carShortName)
             : ((CAR_SPECS[selectedCarKey] || CAR_SPECS.balanced).shortName);
           car.brokeTrackRecord = true;
+          careerData.lastRecordTrackKey = selectedTrackKey;
           careerData.trackRecords[selectedTrackKey] = {
             lapMs: finishedLapMs,
             carName: recCarName,
@@ -11729,6 +12755,9 @@
         }
         raceState.prevFrameRank = myRank;
         raceState.playerRank = myRank;
+        if (raceState.status === 'racing' && !raceState.countdownActive && myRank > 1) {
+          car.lostLeadInRace = true;
+        }
         const stepsPerSecEst = Math.max(12, N / 26.0);
         const aheadCar = myRank > 1 ? allCars[myRank - 2] : null;
         const behindCar = myRank < allCars.length ? allCars[myRank] : null;
@@ -12560,10 +13589,7 @@
       ctx.globalAlpha = 1.0;
 
       if (ghostCarState.visible && !ghostCarState.onBridge) {
-        ctx.save();
-        ctx.globalAlpha = 0.55;
-        drawPixelCar(ghostCarState.x, ghostCarState.y, ghostCarState.angle, '#22d3ee', '#ffffff', '#0891b2', ghostCarState.isDrifting, false, false);
-        ctx.restore();
+        drawGhostCarHologram(now);
       }
 
       if (selectedGameMode === 'arcade' || selectedGameMode === 'career') {
@@ -12642,10 +13668,7 @@
       ctx.globalAlpha = 1.0;
 
       if (ghostCarState.visible && ghostCarState.onBridge) {
-        ctx.save();
-        ctx.globalAlpha = 0.55;
-        drawPixelCar(ghostCarState.x, ghostCarState.y, ghostCarState.angle, '#22d3ee', '#ffffff', '#0891b2', ghostCarState.isDrifting, false, false);
-        ctx.restore();
+        drawGhostCarHologram(now);
       }
 
       if (selectedGameMode === 'arcade' || selectedGameMode === 'career') {
@@ -12789,11 +13812,41 @@
       miniCtx.fillStyle = '#22c55e';
       miniCtx.fillRect(sf.x * scale + offsetX - 2.5, sf.y * scale + offsetY - 2.5, 5, 5);
 
-      // AI cars dots on minimap
+      // v6.8.0 Identify current P1 race leader for gold minimap halo
+      let minimapLeader = null;
+      if (selectedGameMode === 'arcade' || selectedGameMode === 'career') {
+        let bestProg = (typeof car.totalProgress === 'number') ? car.totalProgress : -1;
+        minimapLeader = car;
+        if (Array.isArray(aiCars)) {
+          aiCars.forEach(ai => {
+            if (ai && typeof ai.totalProgress === 'number' && ai.totalProgress > bestProg) {
+              bestProg = ai.totalProgress;
+              minimapLeader = ai;
+            }
+          });
+        }
+      }
+      const pitPulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.012);
+
+      // AI cars dots on minimap (+ Pit Lane blinking ring & Leader gold halo)
       if (selectedGameMode === 'arcade' || selectedGameMode === 'career') {
         aiCars.forEach(ai => {
           const ax = ai.x * scale + offsetX;
           const ay = ai.y * scale + offsetY;
+          if (ai.inPitLane || (ai.pitStopTimer && ai.pitStopTimer > 0)) {
+            miniCtx.strokeStyle = `rgba(56, 189, 248, ${(0.45 + pitPulse * 0.5).toFixed(2)})`;
+            miniCtx.lineWidth = 1.4;
+            miniCtx.beginPath();
+            miniCtx.arc(ax, ay, 4.2, 0, Math.PI * 2);
+            miniCtx.stroke();
+          }
+          if (ai === minimapLeader) {
+            miniCtx.strokeStyle = '#fbbf24';
+            miniCtx.lineWidth = 1.4;
+            miniCtx.beginPath();
+            miniCtx.arc(ax, ay, 3.8, 0, Math.PI * 2);
+            miniCtx.stroke();
+          }
           miniCtx.fillStyle = ai.colorMain || '#94a3b8';
           miniCtx.beginPath();
           miniCtx.arc(ax, ay, 2.2, 0, Math.PI * 2);
@@ -12801,9 +13854,16 @@
         });
       }
 
-      // Player car dot
+      // Player car dot (+ Gold halo when leading P1)
       const px = car.x * scale + offsetX;
       const py = car.y * scale + offsetY;
+      if (minimapLeader === car) {
+        miniCtx.strokeStyle = '#fbbf24';
+        miniCtx.lineWidth = 1.6;
+        miniCtx.beginPath();
+        miniCtx.arc(px, py, 5.1, 0, Math.PI * 2);
+        miniCtx.stroke();
+      }
       miniCtx.fillStyle = car.isDrifting ? '#fde047' : '#ffffff';
       miniCtx.beginPath();
       miniCtx.arc(px, py, 3.4, 0, Math.PI * 2);
